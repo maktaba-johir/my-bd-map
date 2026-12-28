@@ -8,44 +8,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef3f0;
-      --surface: #ffffff;
-      --poster: #f6f0e6;
-      --primary: #0f766e;
-      --primary-dark: #064e3b;
-      --soft: #d1fae5;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e2e8f0;
+      --bg: #eef3f0; --surface: #ffffff; --poster: #f6f0e6;
+      --primary: #0f766e; --primary-dark: #064e3b; --soft: #d1fae5;
+      --text: #111827; --muted: #6b7280; --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0; font-family: 'Hind Siliguri', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column;
     }
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 1200;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), #0284c7);
-      color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 1200;
     }
     .brand h1 { margin: 0; font-size: 18px; }
     .brand p { margin: 0; font-size: 12px; color: var(--muted); }
@@ -55,118 +31,65 @@
       background: var(--surface); color: var(--text); font-family: inherit;
       font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .btn:hover { background: #f1f5f9; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-dark); }
 
     main {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 16px;
-      padding: 16px;
-      max-width: 1480px;
-      width: 100%;
-      margin: 0 auto;
-      flex: 1;
+      display: grid; grid-template-columns: 350px 1fr; gap: 16px;
+      padding: 16px; max-width: 1480px; width: 100%; margin: 0 auto; flex: 1;
     }
     aside {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      height: calc(100vh - 96px);
-      overflow-y: auto;
-      position: sticky;
-      top: 78px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; height: calc(100vh - 96px); overflow-y: auto; position: sticky; top: 78px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #f1f5f9; padding: 4px; border-radius: 10px;
     }
     .mode-btn {
       border: none; background: transparent; padding: 7px 6px; border-radius: 8px;
       font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
     .mode-btn.active { background: var(--surface); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-
-    .search {
-      width: 100%; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid var(--border); font-family: inherit; font-size: 13.5px;
-    }
-    .bulk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
-    .link-btn {
-      background: none; border: none; padding: 0; color: var(--primary);
-      text-decoration: underline; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 12.5px;
-    }
+    .search { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; }
+    .bulk-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+    .link-btn { background: none; border: none; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 12.5px; }
     .link-btn.danger { color: #b91c1c; }
-
     .group-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; background: #fafcfb; }
-    .group-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+    .group-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
     .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .chip {
-      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; font-family: inherit; font-size: 12px; cursor: pointer;
-    }
+    .chip { padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 12px; cursor: pointer; }
     .chip.active { background: var(--soft); border-color: var(--primary); color: var(--primary-dark); font-weight: 700; }
 
     .workspace { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; }
     .profile-panel {
-      width: 100%; max-width: 940px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; align-items: center;
+      width: 100%; max-width: 940px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; align-items: center;
     }
     .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-    .field input[type="text"], .field input[type="file"] {
-      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
-      font-family: inherit; font-size: 13px; color: var(--text); background: #fff;
-    }
-    .sig-pad-wrap { display: flex; gap: 6px; align-items: center; }
-    #sigCanvas {
-      border: 1px dashed #94a3b8; border-radius: 8px; background: #fff;
-      width: 100%; height: 42px; touch-action: none; cursor: crosshair;
-    }
+    .field input[type="text"], .field input[type="file"] { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 13px; color: var(--text); }
+    #sigCanvas { border: 1px dashed #94a3b8; border-radius: 8px; background: #fff; width: 100%; height: 42px; touch-action: none; }
 
     #exportCard {
-      width: 100%; max-width: 940px; background: var(--poster);
-      border-radius: 22px; padding: 24px 26px 18px; border: 1px solid #e3d6c3;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      width: 100%; max-width: 940px; background: var(--poster); border-radius: 22px;
+      padding: 24px 26px 18px; border: 1px solid #e3d6c3; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
     }
     .poster-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
     .poster-user { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 64px; height: 64px; border-radius: 16px; object-fit: cover;
-      border: 2px solid var(--primary); background: #fff; display: none;
-    }
+    .avatar { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 2px solid var(--primary); display: none; }
     .avatar.show { display: block; }
     .poster-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
     .poster-title { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15; }
     .poster-name { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--primary-dark); }
-    .poster-stats { text-align: right; }
     .big-count { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; }
     .big-count small { font-size: 18px; color: var(--muted); }
-    .mode-pill {
-      display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700;
-      padding: 2px 9px; border-radius: 999px; background: #e6f4f1; color: var(--primary-dark);
-    }
+    .mode-pill { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #e6f4f1; color: var(--primary-dark); }
 
     .map-shell { position: relative; width: 100%; height: 690px; border-radius: 14px; overflow: hidden; }
     #map { width: 100%; height: 100%; background: transparent !important; }
-    .map-controls {
-      position: absolute; right: 12px; bottom: 12px; z-index: 600;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .map-btn {
-      width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cbd5e1;
-      background: rgba(255,255,255,0.95); color: var(--text); font-size: 17px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-    }
+    .map-controls { position: absolute; right: 12px; bottom: 12px; z-index: 600; display: flex; flex-direction: column; gap: 6px; }
+    .map-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.95); font-size: 17px; font-weight: 700; cursor: pointer; }
     .map-btn.wide { width: auto; padding: 0 10px; font-size: 12px; }
 
     .pin-label {
@@ -175,38 +98,25 @@
       pointer-events: none; white-space: nowrap;
     }
     .pin-label span {
-      font-family: 'Hind Siliguri', sans-serif; font-size: 11px; font-weight: 700;
-      color: #064e3b; text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+      font-family: 'Hind Siliguri', sans-serif; font-size: 12px; font-weight: 700;
+      color: #064e3b; text-shadow: 0 0 3px #fff, 0 0 6px #fff;
     }
-    .pin-label i {
-      width: 6px; height: 6px; border-radius: 50%; background: #dc2626;
-      border: 1.5px solid #fff; display: block; margin-top: 1px;
-    }
+    .pin-label i { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; border: 1.5px solid #fff; display: block; margin-top: 1px; }
 
-    .poster-bottom {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid #dfd2be;
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap;
-    }
+    .poster-bottom { margin-top: 12px; padding-top: 10px; border-top: 1px solid #dfd2be; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
     .sig-box { text-align: right; min-width: 180px; }
-    .sig-text { font-size: 18px; font-weight: 700; color: #0f172a; line-height: 1.1; }
+    .sig-text { font-size: 18px; font-weight: 700; }
     .sig-img { max-height: 44px; display: none; margin-left: auto; }
     .sig-img.show { display: block; }
     .sig-line { border-top: 1px solid #64748b; font-size: 11px; color: var(--muted); padding-top: 2px; margin-top: 2px; }
 
-    body.embed header, body.embed .profile-panel { display: none; }
-    body.embed main { padding: 8px; grid-template-columns: 310px 1fr; }
-    body.embed aside { height: calc(100vh - 16px); top: 8px; }
-    body.embed .map-shell { height: calc(100vh - 170px); min-height: 460px; }
-
     @media (max-width: 980px) {
-      main, body.embed main { grid-template-columns: 1fr; }
-      aside, body.embed aside { position: static; height: auto; max-height: 340px; }
-      .map-shell, body.embed .map-shell { height: 530px; }
-      .poster-title { font-size: 24px; }
+      main { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; max-height: 340px; }
+      .map-shell { height: 530px; }
     }
     @media print {
       header, aside, .profile-panel, .map-controls { display: none !important; }
-      main { display: block; padding: 0; }
       #exportCard { box-shadow: none; border: none; max-width: 100%; }
     }
   </style>
@@ -214,11 +124,8 @@
 <body>
 <header>
   <div class="brand">
-    <div class="logo">ম</div>
-    <div>
-      <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
-      <p>৮ বিভাগ, ৬৪ জেলা ও থানা/উপজেলা • ডিসলভড বর্ডার ও এক্সপোর্ট</p>
-    </div>
+    <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
+    <p>৮ বিভাগ, ৬৪ জেলা ও থানা/উপজেলা • নির্ভুল গ্রুপ ম্যাচিং</p>
   </div>
   <div class="actions">
     <button class="btn" onclick="exportCard('png')">PNG</button>
@@ -235,9 +142,7 @@
       <button type="button" class="mode-btn active" data-mode="district">জেলা (৬৪)</button>
       <button type="button" class="mode-btn" data-mode="upazila">থানা/উপজেলা</button>
     </div>
-
     <input id="searchInput" class="search" type="text" placeholder="নাম দিয়ে খুঁজুন..." />
-
     <div class="bulk-row">
       <span id="selectionSummary" style="color:var(--muted);">০টি নির্বাচিত</span>
       <div style="display:flex;gap:10px;">
@@ -245,27 +150,17 @@
         <button type="button" class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
       </div>
     </div>
-
     <div id="selectorList">ডেটা লোড হচ্ছে...</div>
   </aside>
 
   <section class="workspace">
     <div class="profile-panel">
-      <label class="field">
-        ভ্রমণকারীর নাম
-        <input id="nameInput" type="text" placeholder="যেমন: জহিরুল ইসলাম" />
-      </label>
-      <label class="field">
-        সাইন / স্বাক্ষর (টেক্সট)
-        <input id="sigTextInput" type="text" placeholder="যেমন: ظهير الإسلام বা স্বাক্ষর" />
-      </label>
-      <label class="field">
-        ছবি আপলোড
-        <input id="photoInput" type="file" accept="image/*" />
-      </label>
+      <label class="field">ভ্রমণকারীর নাম <input id="nameInput" type="text" placeholder="যেমন: জহিরুল ইসলাম" /></label>
+      <label class="field">সাইন / স্বাক্ষর <input id="sigTextInput" type="text" placeholder="যেমন: ظهير الإسلام" /></label>
+      <label class="field">ছবি আপলোড <input id="photoInput" type="file" accept="image/*" /></label>
       <div class="field">
-        হাতের সাইন (ড্র) ও লেবেল
-        <div class="sig-pad-wrap">
+        হাতের সাইন ও লেবেল
+        <div style="display:flex;gap:6px;align-items:center;">
           <canvas id="sigCanvas" width="220" height="42"></canvas>
           <button type="button" class="btn" id="clearSigBtn" style="padding:6px 8px;">মুছুন</button>
         </div>
@@ -278,14 +173,14 @@
     <div id="exportCard">
       <div class="poster-top">
         <div class="poster-user">
-          <img id="posterPhoto" class="avatar" alt="ভ্রমণকারীর ছবি" />
+          <img id="posterPhoto" class="avatar" alt="ছবি" />
           <div>
             <p class="poster-sub">বাংলাদেশ ভ্রমণ মানচিত্র</p>
             <h2 class="poster-title">আমার বাংলাদেশ</h2>
             <p class="poster-name" id="posterName"></p>
           </div>
         </div>
-        <div class="poster-stats">
+        <div style="text-align:right;">
           <div class="big-count"><span id="countNum">০</span><small id="countDen">/৬৪</small></div>
           <div class="mode-pill" id="modePill">জেলা মোড</div>
         </div>
@@ -294,14 +189,14 @@
       <div class="map-shell">
         <div id="map"></div>
         <div class="map-controls">
-          <button type="button" class="map-btn" id="zoomInBtn" title="বড় করুন">+</button>
-          <button type="button" class="map-btn" id="zoomOutBtn" title="ছোট করুন">−</button>
-          <button type="button" class="map-btn wide" id="fitBtn" title="পুরো বাংলাদেশ">Fit BD</button>
+          <button type="button" class="map-btn" id="zoomInBtn">+</button>
+          <button type="button" class="map-btn" id="zoomOutBtn">−</button>
+          <button type="button" class="map-btn wide" id="fitBtn">Fit BD</button>
         </div>
       </div>
 
       <div class="poster-bottom">
-        <div class="poster-sub" id="posterFootnote">বর্ডার প্রস্তুত হচ্ছে...</div>
+        <div class="poster-sub" id="posterFootnote">লোড হচ্ছে...</div>
         <div class="sig-box">
           <img id="sigImg" class="sig-img" alt="স্বাক্ষর" />
           <div id="sigTextOut" class="sig-text"></div>
@@ -313,254 +208,119 @@
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-  if (new URLSearchParams(location.search).get("embed") === "1") {
-    document.body.classList.add("embed");
-  }
-
   const toBn = (n) => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-  const cleanName = (s) => String(s || "")
-    .toLowerCase()
-    .replace(/\b(district|zila|zilla|division|upazila|thana|barisal|chattogram|chittagong)\b/g, "")
+  const norm = (s) => String(s || "").trim().toLowerCase()
+    .replace(/\b(district|zila|zilla|division|upazila|thana)\b/g, "")
+    .replace(/chittagong/g, "chattogram")
+    .replace(/barisal/g, "barishal")
+    .replace(/jessore/g, "jashore")
+    .replace(/bogra/g, "bogura")
+    .replace(/comilla/g, "cumilla")
     .replace(/[^a-z0-9\u0980-\u09ff]/g, "");
 
   const unwrap = (raw, k) => Array.isArray(raw) ? raw : (raw && Array.isArray(raw[k])) ? raw[k] : Object.values(raw || {}).find(Array.isArray) || [];
 
-  const map = L.map("map", {
-    zoomControl: false, attributionControl: false,
-    scrollWheelZoom: true, doubleClickZoom: true
-  }).setView([23.7, 90.35], 7);
+  const map = L.map("map", { zoomControl: false, attributionControl: false }).setView([23.7, 90.35], 7);
+  let divisions = [], districts = [], upazilas = [], rawGeo = null, bdBounds = null;
+  const geoGroup = L.layerGroup().addTo(map);
+  const labelGroup = L.layerGroup().addTo(map);
+  const boundsByKey = new Map();
 
-  let divisions = [], districts = [], upazilas = [];
-  let rawGeo = null, bdBounds = null;
-  const modeLayerGroup = L.layerGroup().addTo(map);
-  const labelLayer = L.layerGroup().addTo(map);
-  const dissolvedCache = { division: null, district: null, upazila: null };
-
-  let currentMode = localStorage.getItem("bd_map_mode") || "district";
+  let currentMode = localStorage.getItem("bd_map_mode") || "division";
   const selected = {
     division: new Set(JSON.parse(localStorage.getItem("bd_sel_division") || "[]")),
     district: new Set(JSON.parse(localStorage.getItem("bd_sel_district") || "[]")),
     upazila: new Set(JSON.parse(localStorage.getItem("bd_sel_upazila") || "[]"))
   };
 
-  // Profile & Signature
   const nameInput = document.getElementById("nameInput");
   const sigTextInput = document.getElementById("sigTextInput");
-  const photoInput = document.getElementById("photoInput");
   const toggleLabels = document.getElementById("toggleLabels");
-  const sigCanvas = document.getElementById("sigCanvas");
-  const sigCtx = sigCanvas.getContext("2d");
-  const sigImg = document.getElementById("sigImg");
-  const sigTextOut = document.getElementById("sigTextOut");
-
   nameInput.value = localStorage.getItem("bd_traveler_name") || "";
   sigTextInput.value = localStorage.getItem("bd_traveler_sig") || "";
 
-  function syncProfile() {
-    const n = nameInput.value.trim();
-    const s = sigTextInput.value.trim();
+  const syncProfile = () => {
+    const n = nameInput.value.trim(), s = sigTextInput.value.trim();
     document.getElementById("posterName").textContent = n ? `ভ্রমণকারী: ${n}` : "";
-    sigTextOut.textContent = s;
+    document.getElementById("sigTextOut").textContent = s;
     localStorage.setItem("bd_traveler_name", n);
     localStorage.setItem("bd_traveler_sig", s);
-  }
+  };
   nameInput.addEventListener("input", syncProfile);
   sigTextInput.addEventListener("input", syncProfile);
   syncProfile();
 
-  photoInput.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = document.getElementById("posterPhoto");
-      img.src = reader.result;
-      img.classList.add("show");
-    };
-    reader.readAsDataURL(file);
+  document.getElementById("photoInput").addEventListener("change", (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { const img = document.getElementById("posterPhoto"); img.src = r.result; img.classList.add("show"); };
+    r.readAsDataURL(f);
   });
 
-  let drawing = false, hasDrawnSig = false;
+  // Signature pad
+  const sigCanvas = document.getElementById("sigCanvas"), sigCtx = sigCanvas.getContext("2d");
+  const sigImg = document.getElementById("sigImg");
+  let drawing = false, hasSig = false;
   sigCtx.strokeStyle = "#0f172a"; sigCtx.lineWidth = 2; sigCtx.lineCap = "round";
-  function getPos(e) {
-    const r = sigCanvas.getBoundingClientRect();
-    const p = e.touches ? e.touches[0] : e;
+  const pos = (e) => {
+    const r = sigCanvas.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
     return { x: (p.clientX - r.left) * (sigCanvas.width / r.width), y: (p.clientY - r.top) * (sigCanvas.height / r.height) };
-  }
-  function startDraw(e) { drawing = true; const p = getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }
-  function moveDraw(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); hasDrawnSig = true; }
-  function endDraw() {
-    if (!drawing) return; drawing = false;
-    if (hasDrawnSig) { sigImg.src = sigCanvas.toDataURL("image/png"); sigImg.classList.add("show"); }
-  }
-  sigCanvas.addEventListener("mousedown", startDraw);
-  sigCanvas.addEventListener("mousemove", moveDraw);
-  window.addEventListener("mouseup", endDraw);
-  sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
-  sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
-  window.addEventListener("touchend", endDraw);
-  document.getElementById("clearSigBtn").onclick = () => {
-    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-    hasDrawnSig = false; sigImg.removeAttribute("src"); sigImg.classList.remove("show");
   };
+  sigCanvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); });
+  sigCanvas.addEventListener("mousemove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); hasSig = true; });
+  window.addEventListener("mouseup", () => { if (drawing && hasSig) { sigImg.src = sigCanvas.toDataURL(); sigImg.classList.add("show"); } drawing = false; });
+  sigCanvas.addEventListener("touchstart", e => { drawing = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }, { passive: false });
+  sigCanvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); hasSig = true; }, { passive: false });
+  window.addEventListener("touchend", () => { if (drawing && hasSig) { sigImg.src = sigCanvas.toDataURL(); sigImg.classList.add("show"); } drawing = false; });
+  document.getElementById("clearSigBtn").onclick = () => { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasSig = false; sigImg.classList.remove("show"); };
 
-  // Strict maps (no short numeric ID collisions)
   const divById = new Map(), distById = new Map(), upaById = new Map();
   const divByName = new Map(), distByName = new Map(), upaByName = new Map();
 
-  function buildLookups() {
-    divisions.forEach(d => {
-      divById.set(String(d.id), d);
-      if (d.name) divByName.set(cleanName(d.name), d);
-      if (d.bn_name) divByName.set(cleanName(d.bn_name), d);
-    });
-    districts.forEach(d => {
-      distById.set(String(d.id), d);
-      if (d.name) distByName.set(cleanName(d.name), d);
-      if (d.bn_name) distByName.set(cleanName(d.bn_name), d);
-    });
-    upazilas.forEach(u => {
-      upaById.set(String(u.id), u);
-      if (u.name) upaByName.set(cleanName(u.name), u);
-      if (u.bn_name) upaByName.set(cleanName(u.bn_name), u);
-    });
+  function buildMaps() {
+    divisions.forEach(d => { divById.set(String(d.id), d); if (d.name) divByName.set(norm(d.name), d); if (d.bn_name) divByName.set(norm(d.bn_name), d); });
+    districts.forEach(d => { distById.set(String(d.id), d); if (d.name) distByName.set(norm(d.name), d); if (d.bn_name) distByName.set(norm(d.bn_name), d); });
+    upazilas.forEach(u => { upaById.set(String(u.id), u); if (u.name) upaByName.set(norm(u.name), u); if (u.bn_name) upaByName.set(norm(u.bn_name), u); });
   }
 
-  function resolveFeature(props) {
+  function resolveFeature(p) {
     let upa = null, dist = null, div = null;
-
-    if (props.upazila_id && upaById.has(String(props.upazila_id))) upa = upaById.get(String(props.upazila_id));
-    if (!upa) {
-      for (const k of [props.ADM3_EN, props.upazila, props.upazila_bn]) {
-        const hit = upaByName.get(cleanName(k));
-        if (hit) { upa = hit; break; }
-      }
-    }
+    if (p.upazila_id && upaById.has(String(p.upazila_id))) upa = upaById.get(String(p.upazila_id));
+    if (!upa) for (const k of [p.ADM3_EN, p.upazila, p.upazila_bn]) { if (upaByName.has(norm(k))) { upa = upaByName.get(norm(k)); break; } }
 
     if (upa && distById.has(String(upa.district_id))) dist = distById.get(String(upa.district_id));
-    if (!dist && props.district_id && distById.has(String(props.district_id))) dist = distById.get(String(props.district_id));
-    if (!dist) {
-      for (const k of [props.ADM2_EN, props.NAME_2, props.district, props.district_bn, props.name, props.bn_name]) {
-        const hit = distByName.get(cleanName(k));
-        if (hit) { dist = hit; break; }
-      }
-    }
+    if (!dist && p.district_id && distById.has(String(p.district_id))) dist = distById.get(String(p.district_id));
+    if (!dist) for (const k of [p.ADM2_EN, p.NAME_2, p.district, p.district_bn, p.name, p.bn_name]) { if (distByName.has(norm(k))) { dist = distByName.get(norm(k)); break; } }
 
+    // Strict division: prefer parent district's division_id over raw feature division_id
     if (dist && divById.has(String(dist.division_id))) div = divById.get(String(dist.division_id));
-    if (!div && props.division_id && divById.has(String(props.division_id))) div = divById.get(String(props.division_id));
-    if (!div) {
-      for (const k of [props.ADM1_EN, props.division, props.division_bn]) {
-        const hit = divByName.get(cleanName(k));
-        if (hit) { div = hit; break; }
-      }
-    }
+    if (!div) for (const k of [p.ADM1_EN, p.division, p.division_bn]) { if (divByName.has(norm(k))) { div = divByName.get(norm(k)); break; } }
+    if (!div && p.division_id && divById.has(String(p.division_id))) div = divById.get(String(p.division_id));
 
     return { div, dist, upa };
   }
 
-  function buildDissolvedCollection(mode) {
-    if (dissolvedCache[mode]) return dissolvedCache[mode];
-    const buckets = new Map();
-
-    (rawGeo.features || []).forEach((feat, idx) => {
-      if (!feat || !feat.geometry) return;
-      const { div, dist, upa } = resolveFeature(feat.properties || {});
-      let entity = null, key = null;
-
-      if (mode === "division") {
-        entity = div;
-        key = div ? String(div.id) : null;
-      } else if (mode === "upazila") {
-        entity = upa || dist;
-        key = upa ? `u_${upa.id}` : (dist ? `d_${dist.id}` : `f_${idx}`);
-      } else {
-        entity = dist;
-        key = dist ? String(dist.id) : null;
-      }
-      if (!key || !entity) return;
-
-      if (!buckets.has(key)) buckets.set(key, { entity, features: [] });
-      buckets.get(key).features.push(feat);
-    });
-
-    const mergedFeatures = [];
-    buckets.forEach(({ entity, features }, key) => {
-      const cleanId = String(entity.id);
-      const props = {
-        _key: cleanId,
-        _name: entity.bn_name || entity.name,
-        _en: entity.name || ""
-      };
-
-      let merged = null;
-      if (typeof turf !== "undefined" && features.length > 1) {
-        try {
-          const fc = turf.featureCollection(features.map(f => turf.cleanCoords(f, { mutate: false })));
-          const unioned = turf.dissolve(fc, { propertyName: "_grp" });
-          if (unioned && unioned.features && unioned.features.length) {
-            merged = {
-              type: "Feature",
-              properties: props,
-              geometry: unioned.features.length === 1
-                ? unioned.features[0].geometry
-                : {
-                    type: "MultiPolygon",
-                    coordinates: unioned.features.flatMap(f =>
-                      f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates
-                    )
-                  }
-            };
-          }
-        } catch (_) {
-          merged = null;
-        }
-      }
-
-      if (!merged) {
-        const coords = [];
-        features.forEach(f => {
-          if (f.geometry.type === "Polygon") coords.push(f.geometry.coordinates);
-          else if (f.geometry.type === "MultiPolygon") coords.push(...f.geometry.coordinates);
-        });
-        merged = {
-          type: "Feature",
-          properties: props,
-          geometry: { type: "MultiPolygon", coordinates: coords }
-        };
-      }
-      mergedFeatures.push(merged);
-    });
-
-    const collection = { type: "FeatureCollection", features: mergedFeatures };
-    dissolvedCache[mode] = collection;
-    return collection;
-  }
-
   function getCatalog() {
-    if (currentMode === "division") return divisions;
-    if (currentMode === "upazila") return upazilas;
-    return districts;
+    return currentMode === "division" ? divisions : currentMode === "upazila" ? upazilas : districts;
   }
 
-  function saveSelections() {
+  function saveSel() {
     localStorage.setItem("bd_map_mode", currentMode);
     localStorage.setItem("bd_sel_" + currentMode, JSON.stringify([...selected[currentMode]]));
   }
 
-  function toggleItem(id) {
-    const k = String(id);
-    const set = selected[currentMode];
-    set.has(k) ? set.delete(k) : set.add(k);
-    saveSelections();
-    renderMapMode();
+  function toggleKey(id) {
+    const k = String(id), s = selected[currentMode];
+    s.has(k) ? s.delete(k) : s.add(k);
+    saveSel();
+    renderMap();
     renderSelector();
   }
 
-  function renderMapMode() {
+  function renderMap() {
     const set = selected[currentMode];
     const catalog = getCatalog();
     const modeLabel = currentMode === "division" ? "বিভাগ" : currentMode === "upazila" ? "থানা/উপজেলা" : "জেলা";
@@ -570,46 +330,59 @@
     document.getElementById("countDen").textContent = `/${toBn(catalog.length || 64)}`;
     document.getElementById("selectionSummary").textContent = `${toBn(set.size)}/${toBn(catalog.length)} ${modeLabel} নির্বাচিত`;
 
-    const fc = buildDissolvedCollection(currentMode);
-    modeLayerGroup.clearLayers();
-    labelLayer.clearLayers();
+    geoGroup.clearLayers();
+    labelGroup.clearLayers();
+    boundsByKey.clear();
 
-    const layer = L.geoJSON(fc, {
+    let unmatched = 0;
+
+    const layer = L.geoJSON(rawGeo, {
       style: (feat) => {
-        const active = set.has(String(feat.properties._key));
+        const m = feat._match || {};
+        const key = currentMode === "division" ? m.div?.id : currentMode === "upazila" ? m.upa?.id : m.dist?.id;
+        const active = key != null && set.has(String(key));
         return {
           fillColor: active ? "#0f766e" : "#ddd1bf",
           color: "#ffffff",
-          weight: currentMode === "division" ? 2.2 : currentMode === "district" ? 1.35 : 0.7,
-          fillOpacity: active ? 0.94 : 0.86
+          weight: currentMode === "division" ? 0.65 : 0.9,
+          fillOpacity: active ? 0.92 : 0.85
         };
       },
       onEachFeature: (feat, lyr) => {
-        const key = String(feat.properties._key);
-        const name = feat.properties._name;
-        lyr.bindTooltip(name, { sticky: true });
-        lyr.on("click", () => toggleItem(key));
+        const m = feat._match || {};
+        const entity = currentMode === "division" ? m.div : currentMode === "upazila" ? m.upa : m.dist;
+        if (!entity) { unmatched++; return; }
 
-        if (toggleLabels.checked && set.has(key) && lyr.getBounds().isValid()) {
-          const center = lyr.getBounds().getCenter();
-          L.marker(center, {
-            interactive: false,
-            icon: L.divIcon({
-              className: "pin-label",
-              html: `<span>${name}</span><i></i>`
-            })
-          }).addTo(labelLayer);
-        }
+        const key = String(entity.id);
+        const b = lyr.getBounds();
+        if (b.isValid()) boundsByKey.set(key, boundsByKey.has(key) ? boundsByKey.get(key).extend(b) : b);
+
+        lyr.on("click", (e) => { L.DomEvent.stopPropagation(e); toggleKey(key); });
       }
     });
 
-    layer.addTo(modeLayerGroup);
+    layer.addTo(geoGroup);
     if (!bdBounds && layer.getBounds().isValid()) {
       bdBounds = layer.getBounds();
       map.fitBounds(bdBounds, { padding: [8, 8] });
     }
+
+    // Draw ONE label per selected entity (using largest-area-like center from combined bounds)
+    if (toggleLabels.checked) {
+      set.forEach(id => {
+        const item = catalog.find(x => String(x.id) === String(id));
+        const b = boundsByKey.get(String(id));
+        if (!item || !b || !b.isValid()) return;
+        const c = b.getCenter();
+        L.marker(c, {
+          interactive: false,
+          icon: L.divIcon({ className: "pin-label", html: `<span>${item.bn_name || item.name}</span><i></i>` })
+        }).addTo(labelGroup);
+      });
+    }
+
     document.getElementById("posterFootnote").textContent =
-      `${modeLabel} ভিত্তিক সীমানা (${toBn(fc.features.length)}টি খণ্ড) • রাহবার Atlas`;
+      unmatched ? `${modeLabel} মোড • ${toBn(unmatched)}টি খণ্ড অমিল` : `${modeLabel} মোড • ১০০% মিলেছে`;
   }
 
   function renderSelector() {
@@ -622,20 +395,15 @@
       const card = document.createElement("div");
       card.className = "group-card";
       card.innerHTML = `<div class="group-head"><span>৮টি বিভাগ</span></div>`;
-      const chips = document.createElement("div");
-      chips.className = "chips";
-      divisions
-        .filter(d => !q || (d.bn_name || d.name || "").toLowerCase().includes(q))
-        .forEach(d => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "chip" + (set.has(String(d.id)) ? " active" : "");
-          b.textContent = d.bn_name || d.name;
-          b.onclick = () => toggleItem(d.id);
-          chips.appendChild(b);
-        });
-      card.appendChild(chips);
-      wrap.appendChild(card);
+      const chips = document.createElement("div"); chips.className = "chips";
+      divisions.filter(d => !q || (d.bn_name || d.name || "").toLowerCase().includes(q)).forEach(d => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "chip" + (set.has(String(d.id)) ? " active" : "");
+        b.textContent = d.bn_name || d.name;
+        b.onclick = () => toggleKey(d.id);
+        chips.appendChild(b);
+      });
+      card.appendChild(chips); wrap.appendChild(card);
       return;
     }
 
@@ -643,39 +411,24 @@
       const children = currentMode === "upazila"
         ? upazilas.filter(u => String(distById.get(String(u.district_id))?.division_id) === String(div.id))
         : districts.filter(d => String(d.division_id) === String(div.id));
-
-      const filtered = q
-        ? children.filter(x => (x.bn_name || "").toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q))
-        : children;
+      const filtered = q ? children.filter(x => (x.bn_name || x.name || "").toLowerCase().includes(q)) : children;
       if (!filtered.length) return;
 
-      const activeInGroup = children.filter(x => set.has(String(x.id))).length;
-      const card = document.createElement("div");
-      card.className = "group-card";
-      card.innerHTML = `
-        <div class="group-head">
-          <span>${div.bn_name || div.name} (${toBn(activeInGroup)}/${toBn(children.length)})</span>
-          <button type="button" class="link-btn" data-all="${div.id}">সব</button>
-        </div>
-      `;
-      const chips = document.createElement("div");
-      chips.className = "chips";
+      const activeCnt = children.filter(x => set.has(String(x.id))).length;
+      const card = document.createElement("div"); card.className = "group-card";
+      card.innerHTML = `<div class="group-head"><span>${div.bn_name || div.name} (${toBn(activeCnt)}/${toBn(children.length)})</span><button type="button" class="link-btn" data-all="${div.id}">সব</button></div>`;
+      const chips = document.createElement("div"); chips.className = "chips";
       filtered.slice(0, 150).forEach(x => {
-        const b = document.createElement("button");
-        b.type = "button";
+        const b = document.createElement("button"); b.type = "button";
         b.className = "chip" + (set.has(String(x.id)) ? " active" : "");
         b.textContent = x.bn_name || x.name;
-        b.onclick = () => toggleItem(x.id);
+        b.onclick = () => toggleKey(x.id);
         chips.appendChild(b);
       });
-      card.appendChild(chips);
-      wrap.appendChild(card);
-
+      card.appendChild(chips); wrap.appendChild(card);
       card.querySelector("[data-all]").onclick = () => {
         children.forEach(x => set.add(String(x.id)));
-        saveSelections();
-        renderMapMode();
-        renderSelector();
+        saveSel(); renderMap(); renderSelector();
       };
     });
   }
@@ -685,26 +438,17 @@
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentMode = btn.dataset.mode;
-      saveSelections();
-      renderMapMode();
-      renderSelector();
+      saveSel(); renderMap(); renderSelector();
     });
   });
 
   document.getElementById("searchInput").addEventListener("input", renderSelector);
-  toggleLabels.addEventListener("change", () => { renderMapMode(); });
+  toggleLabels.addEventListener("change", renderMap);
   document.getElementById("zoomInBtn").onclick = () => map.zoomIn();
   document.getElementById("zoomOutBtn").onclick = () => map.zoomOut();
   document.getElementById("fitBtn").onclick = () => bdBounds && map.fitBounds(bdBounds, { padding: [8, 8] });
-
-  document.getElementById("selectAllBtn").onclick = () => {
-    getCatalog().forEach(x => selected[currentMode].add(String(x.id)));
-    saveSelections(); renderMapMode(); renderSelector();
-  };
-  document.getElementById("clearAllBtn").onclick = () => {
-    selected[currentMode].clear();
-    saveSelections(); renderMapMode(); renderSelector();
-  };
+  document.getElementById("selectAllBtn").onclick = () => { getCatalog().forEach(x => selected[currentMode].add(String(x.id))); saveSel(); renderMap(); renderSelector(); };
+  document.getElementById("clearAllBtn").onclick = () => { selected[currentMode].clear(); saveSel(); renderMap(); renderSelector(); };
 
   async function exportCard(format) {
     const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, useCORS: true, backgroundColor: "#f6f0e6" });
@@ -714,16 +458,13 @@
     a.href = canvas.toDataURL(`image/${format}`, 0.95);
     a.click();
   }
-
   async function exportPDF() {
     const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, useCORS: true, backgroundColor: "#f6f0e6" });
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    const w = pdf.internal.pageSize.getWidth() - 16;
-    const h = (canvas.height * w) / canvas.width;
+    const w = pdf.internal.pageSize.getWidth() - 16, h = (canvas.height * w) / canvas.width;
     pdf.addImage(canvas.toDataURL("image/png"), "PNG", 8, 8, w, h);
-    const slug = (nameInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
-    pdf.save(`${slug}-${currentMode}-map.pdf`);
+    pdf.save(`${(nameInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-")}-${currentMode}-map.pdf`);
   }
 
   async function init() {
@@ -738,12 +479,13 @@
     if (upaRes && upaRes.ok) upazilas = unwrap(await upaRes.json(), "upazilas");
     rawGeo = await geoRes.json();
 
-    buildLookups();
+    buildMaps();
+    (rawGeo.features || []).forEach(f => { f._match = resolveFeature(f.properties || {}); });
+
     document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
-    renderMapMode();
+    renderMap();
     renderSelector();
   }
-
   init();
 </script>
 </body>
