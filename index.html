@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</title>
+  <title>আমার বাংলাদেশ — ভ্রমণ ম্যাপ (রাহবার)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f6f4;
+      --bg: #eef3f0;
       --surface: #ffffff;
-      --card-bg: #f5efe6;
+      --poster: #f6f0e6;
       --primary: #0f766e;
-      --primary-dark: #065f46;
-      --accent-soft: #d1fae5;
-      --text: #1f2937;
+      --primary-dark: #064e3b;
+      --soft: #d1fae5;
+      --text: #111827;
       --muted: #6b7280;
-      --border: #e5e7eb;
+      --border: #e2e8f0;
+      --accent: #d97706;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Hind Siliguri', system-ui, sans-serif;
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -31,7 +32,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -39,131 +40,178 @@
       gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 1200;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px;
     }
     .brand h1 { margin: 0; font-size: 18px; }
     .brand p { margin: 0; font-size: 12px; color: var(--muted); }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
+    .btn:hover { background: #f1f5f9; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
 
     main {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 18px;
-      padding: 18px;
-      max-width: 1400px;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1480px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
     }
+
     aside {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      height: calc(100vh - 102px);
+      height: calc(100vh - 96px);
       overflow-y: auto;
       position: sticky;
-      top: 82px;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .search-box {
-      width: 100%;
-      padding: 9px 12px;
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      margin-bottom: 10px;
     }
-    .bulk-links { display: flex; gap: 14px; margin-bottom: 12px; font-size: 13px; }
+    .mode-btn {
+      border: none; background: transparent; padding: 7px 6px; border-radius: 8px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .mode-btn.active { background: var(--surface); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .search {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-family: inherit; font-size: 13.5px;
+    }
+    .bulk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
     .link-btn {
-      background: none; border: none; padding: 0;
-      color: var(--primary); text-decoration: underline;
-      cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      background: none; border: none; padding: 0; color: var(--primary);
+      text-decoration: underline; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 12.5px;
     }
     .link-btn.danger { color: #b91c1c; }
-    .division-group { margin-bottom: 12px; }
-    .division-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #374151;
-    }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .group-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; background: #fafcfb; }
+    .group-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip {
       padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
       background: #fff; font-family: inherit; font-size: 12px; cursor: pointer;
     }
-    .chip.selected {
-      background: var(--accent-soft); border-color: var(--primary);
-      color: var(--primary-dark); font-weight: 700;
+    .chip.active { background: var(--soft); border-color: var(--primary); color: var(--primary-dark); font-weight: 700; }
+
+    .workspace { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; }
+    .profile-panel {
+      width: 100%; max-width: 920px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; align-items: center;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .field input[type="text"], .field select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 13.5px; color: var(--text); background: #fff;
+    }
+    .sig-pad-wrap { display: flex; gap: 6px; align-items: center; }
+    #sigCanvas {
+      border: 1px dashed #94a3b8; border-radius: 8px; background: #fff;
+      width: 100%; height: 42px; touch-action: none; cursor: crosshair;
     }
 
-    .workspace { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .controls-bar {
-      width: 100%; max-width: 760px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
-      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-    }
-    .name-input {
-      flex: 1; min-width: 200px; padding: 8px 12px;
-      border-radius: 9px; border: 1px solid var(--border); font-family: inherit;
-    }
     #exportCard {
-      width: 100%; max-width: 760px; background: var(--card-bg);
-      border-radius: 20px; padding: 24px; border: 1px solid #e6dccd;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+      width: 100%; max-width: 920px; background: var(--poster);
+      border-radius: 22px; padding: 24px 26px 18px; border: 1px solid #e3d6c3;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
-    .card-subtitle { margin: 0; font-size: 13px; color: var(--muted); }
-    .card-title { margin: 2px 0 0; font-size: 30px; font-weight: 700; color: #111827; }
-    .traveler-name { margin: 4px 0 0; font-size: 15px; font-weight: 700; color: var(--primary-dark); min-height: 22px; }
-    .counter-box { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; }
-    .counter-box span { font-size: 20px; color: var(--muted); }
-
-    #map { width: 100%; height: 610px; background: transparent !important; }
-    .district-pin-label {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      white-space: nowrap;
+    .poster-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+      margin-bottom: 10px;
     }
-    .district-pin-label .txt {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: #064e3b;
-      text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff;
+    .poster-user { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 16px; object-fit: cover;
+      border: 2px solid var(--primary); background: #fff; display: none;
     }
-    .district-pin-label .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #dc2626; border: 1.5px solid #fff; margin-top: 1px;
-    }
-    .card-footer {
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid #dfd3c3;
-      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+    .avatar.show { display: block; }
+    .poster-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .poster-title { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15; }
+    .poster-name { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--primary-dark); }
+    .poster-stats { text-align: right; }
+    .big-count { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; }
+    .big-count small { font-size: 18px; color: var(--muted); }
+    .mode-pill {
+      display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; background: #e6f4f1; color: var(--primary-dark);
     }
 
-    @media (max-width: 960px) {
-      main { grid-template-columns: 1fr; }
-      aside { height: auto; max-height: 330px; position: static; }
-      #map { height: 480px; }
+    .map-shell { position: relative; width: 100%; height: 680px; border-radius: 14px; overflow: hidden; }
+    #map { width: 100%; height: 100%; background: transparent !important; }
+    .map-controls {
+      position: absolute; right: 12px; bottom: 12px; z-index: 600;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .map-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: rgba(255,255,255,0.95); color: var(--text); font-size: 17px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .map-btn.wide { width: auto; padding: 0 10px; font-size: 12px; }
+
+    .pin-label {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%);
+      pointer-events: none; white-space: nowrap;
+    }
+    .pin-label span {
+      font-family: 'Hind Siliguri', sans-serif; font-size: 11px; font-weight: 700;
+      color: #064e3b; text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+    }
+    .pin-label i {
+      width: 6px; height: 6px; border-radius: 50%; background: #dc2626;
+      border: 1.5px solid #fff; display: block; margin-top: 1px;
+    }
+
+    .poster-bottom {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid #dfd2be;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+    }
+    .sig-box { text-align: right; min-width: 180px; }
+    .sig-text { font-size: 18px; font-weight: 700; color: #0f172a; line-height: 1.1; }
+    .sig-img { max-height: 44px; display: none; margin-left: auto; }
+    .sig-img.show { display: block; }
+    .sig-line { border-top: 1px solid #64748b; font-size: 11px; color: var(--muted); padding-top: 2px; margin-top: 2px; }
+
+    body.embed header, body.embed .profile-panel { display: none; }
+    body.embed main { padding: 8px; grid-template-columns: 310px 1fr; }
+    body.embed aside { height: calc(100vh - 16px); top: 8px; }
+    body.embed .map-shell { height: calc(100vh - 170px); min-height: 460px; }
+
+    @media (max-width: 980px) {
+      main, body.embed main { grid-template-columns: 1fr; }
+      aside, body.embed aside { position: static; height: auto; max-height: 340px; }
+      .map-shell, body.embed .map-shell { height: 520px; }
+      .poster-title { font-size: 24px; }
     }
     @media print {
-      header, aside, .controls-bar { display: none !important; }
+      header, aside, .profile-panel, .map-controls { display: none !important; }
+      main { display: block; padding: 0; }
       #exportCard { box-shadow: none; border: none; max-width: 100%; }
     }
   </style>
@@ -171,48 +219,99 @@
 <body>
 <header>
   <div class="brand">
-    <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
-    <p>প্রতিটি জেলা আলাদাভাবে সিলেক্ট করে PNG, JPG বা PDF ডাউনলোড করুন</p>
+    <div class="logo">ম</div>
+    <div>
+      <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
+      <p>বিভাগ, জেলা ও থানা/উপজেলা নির্বাচন • নাম, সাইন ও ছবি সহ এক্সপোর্ট</p>
+    </div>
   </div>
   <div class="actions">
-    <button class="btn" onclick="downloadImage('png')">PNG</button>
-    <button class="btn" onclick="downloadImage('jpeg')">JPG</button>
-    <button class="btn btn-primary" onclick="downloadPDF()">PDF</button>
+    <button class="btn" onclick="exportCard('png')">PNG</button>
+    <button class="btn" onclick="exportCard('jpeg')">JPG</button>
+    <button class="btn btn-primary" onclick="exportPDF()">PDF</button>
     <button class="btn" onclick="window.print()">প্রিন্ট</button>
   </div>
 </header>
 
 <main>
   <aside>
-    <input type="text" id="searchInput" class="search-box" placeholder="জেলা খুঁজুন..." />
-    <div class="bulk-links">
-      <button type="button" class="link-btn" id="selectAllBtn">সব বাছাই করুন</button>
-      <button type="button" class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn" data-mode="division">বিভাগ</button>
+      <button type="button" class="mode-btn active" data-mode="district">জেলা</button>
+      <button type="button" class="mode-btn" data-mode="upazila">থানা/উপজেলা</button>
     </div>
-    <div id="divisionList">লোড হচ্ছে...</div>
+
+    <input id="searchInput" class="search" type="text" placeholder="নাম দিয়ে খুঁজুন..." />
+
+    <div class="bulk-row">
+      <span id="selectionSummary" style="color:var(--muted);">০টি নির্বাচিত</span>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="link-btn" id="selectAllBtn">সব বাছাই</button>
+        <button type="button" class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
+      </div>
+    </div>
+
+    <div id="selectorList">ডেটা লোড হচ্ছে...</div>
   </aside>
 
   <section class="workspace">
-    <div class="controls-bar">
-      <input type="text" id="travelerInput" class="name-input" placeholder="আপনার নাম লিখুন (ম্যাপে দেখাবে)" />
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
-        <input type="checkbox" id="toggleLabels" checked /> জেলার নাম দেখান
+    <div class="profile-panel">
+      <label class="field">
+        ভ্রমণকারীর নাম
+        <input id="nameInput" type="text" placeholder="যেমন: জহিরুল ইসলাম" />
       </label>
+      <label class="field">
+        সাইন / স্বাক্ষর (টেক্সট)
+        <input id="sigTextInput" type="text" placeholder="যেমন: ظهير الإسلام বা স্বাক্ষর" />
+      </label>
+      <label class="field">
+        ছবি আপলোড
+        <input id="photoInput" type="file" accept="image/*" />
+      </label>
+      <div class="field">
+        হাতের সাইন (ড্র) ও লেবেল
+        <div class="sig-pad-wrap">
+          <canvas id="sigCanvas" width="220" height="42"></canvas>
+          <button type="button" class="btn" id="clearSigBtn" style="padding:6px 8px;">মুছুন</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--text);cursor:pointer;margin-top:2px;">
+          <input type="checkbox" id="toggleLabels" checked /> ম্যাপে নাম দেখান
+        </label>
+      </div>
     </div>
 
     <div id="exportCard">
-      <div class="card-header">
-        <div>
-          <p class="card-subtitle">বাংলাদেশ ভ্রমণ ম্যাপ</p>
-          <h2 class="card-title">আমার বাংলাদেশ</h2>
-          <p class="traveler-name" id="displayTravelerName"></p>
+      <div class="poster-top">
+        <div class="poster-user">
+          <img id="posterPhoto" class="avatar" alt="ভ্রমণকারীর ছবি" />
+          <div>
+            <p class="poster-sub">বাংলাদেশ ভ্রমণ মানচিত্র</p>
+            <h2 class="poster-title">আমার বাংলাদেশ</h2>
+            <p class="poster-name" id="posterName"></p>
+          </div>
         </div>
-        <div class="counter-box"><span id="visitedCount">০</span><span>/৬৪</span></div>
+        <div class="poster-stats">
+          <div class="big-count"><span id="countNum">০</span><small id="countDen">/৬৪</small></div>
+          <div class="mode-pill" id="modePill">জেলা মোড</div>
+        </div>
       </div>
-      <div id="map"></div>
-      <div class="card-footer">
-        <span>জেলায় ক্লিক করে সিলেক্ট/আনসিলেক্ট করুন</span>
-        <span>my-bd-map • রাহবার</span>
+
+      <div class="map-shell">
+        <div id="map"></div>
+        <div class="map-controls">
+          <button type="button" class="map-btn" id="zoomInBtn" title="বড় করুন">+</button>
+          <button type="button" class="map-btn" id="zoomOutBtn" title="ছোট করুন">−</button>
+          <button type="button" class="map-btn wide" id="fitBtn" title="পুরো বাংলাদেশ">Fit BD</button>
+        </div>
+      </div>
+
+      <div class="poster-bottom">
+        <div class="poster-sub" id="posterFootnote">ম্যাপে বা তালিকা থেকে নির্বাচন করুন • রাহবার Atlas</div>
+        <div class="sig-box">
+          <img id="sigImg" class="sig-img" alt="স্বাক্ষর" />
+          <div id="sigTextOut" class="sig-text"></div>
+          <div class="sig-line">ভ্রমণকারীর স্বাক্ষর / সাইন</div>
+        </div>
       </div>
     </div>
   </section>
@@ -222,191 +321,353 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-  const toBn = (n) => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
-
-  const map = L.map("map", {
-    zoomControl: false, attributionControl: false,
-    scrollWheelZoom: false, doubleClickZoom: false, dragging: false, boxZoom: false
-  }).setView([23.7, 90.35], 7);
-
-  let divisions = [];
-  let districts = [];
-  let geoLayer = null;
-  const labelLayer = L.layerGroup().addTo(map);
-  const districtBoundsMap = new Map(); // districtId -> L.LatLngBounds (সব সাব-পলিগন মিলিয়ে)
-  const visited = new Set(JSON.parse(localStorage.getItem("bd_visited_districts") || "[]"));
-
-  const travelerInput = document.getElementById("travelerInput");
-  const displayTravelerName = document.getElementById("displayTravelerName");
-  const toggleLabels = document.getElementById("toggleLabels");
-
-  travelerInput.value = localStorage.getItem("bd_traveler_name") || "";
-  const syncName = () => {
-    const v = travelerInput.value.trim();
-    displayTravelerName.textContent = v ? `ভ্রমণকারী: ${v}` : "";
-    localStorage.setItem("bd_traveler_name", v);
-  };
-  travelerInput.addEventListener("input", syncName);
-  syncName();
-
-  function matchDistrict(props) {
-    const keys = [props.district_id, props.ADM2_EN, props.NAME_2, props.district, props.name, props.bn_name]
-      .filter(Boolean).map(norm);
-    return districts.find(d =>
-      keys.includes(norm(d.id)) || keys.includes(norm(d.name)) || keys.includes(norm(d.bn_name))
-    );
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embed");
   }
 
-  function redrawMap() {
-    if (!geoLayer) return;
+  const toBn = (n) => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
+  const unwrap = (raw, k) => Array.isArray(raw) ? raw : (raw && Array.isArray(raw[k])) ? raw[k] : Object.values(raw || {}).find(Array.isArray) || [];
+
+  const map = L.map("map", {
+    zoomControl: false,
+    attributionControl: false,
+    scrollWheelZoom: true,
+    doubleClickZoom: true
+  }).setView([23.7, 90.35], 7);
+
+  let divisions = [], districts = [], upazilas = [];
+  let geoLayer = null, bdBounds = null;
+  const labelLayer = L.layerGroup().addTo(map);
+  const boundsByKey = new Map();
+
+  let currentMode = localStorage.getItem("bd_map_mode") || "district";
+  const selected = {
+    division: new Set(JSON.parse(localStorage.getItem("bd_sel_division") || "[]")),
+    district: new Set(JSON.parse(localStorage.getItem("bd_sel_district") || "[]")),
+    upazila: new Set(JSON.parse(localStorage.getItem("bd_sel_upazila") || "[]"))
+  };
+
+  // Profile & Signature
+  const nameInput = document.getElementById("nameInput");
+  const sigTextInput = document.getElementById("sigTextInput");
+  const photoInput = document.getElementById("photoInput");
+  const toggleLabels = document.getElementById("toggleLabels");
+  const sigCanvas = document.getElementById("sigCanvas");
+  const sigCtx = sigCanvas.getContext("2d");
+  const sigImg = document.getElementById("sigImg");
+  const sigTextOut = document.getElementById("sigTextOut");
+
+  nameInput.value = localStorage.getItem("bd_traveler_name") || "";
+  sigTextInput.value = localStorage.getItem("bd_traveler_sig") || "";
+
+  function syncProfile() {
+    const n = nameInput.value.trim();
+    const s = sigTextInput.value.trim();
+    document.getElementById("posterName").textContent = n ? `ভ্রমণকারী: ${n}` : "";
+    sigTextOut.textContent = s;
+    localStorage.setItem("bd_traveler_name", n);
+    localStorage.setItem("bd_traveler_sig", s);
+  }
+  nameInput.addEventListener("input", syncProfile);
+  sigTextInput.addEventListener("input", syncProfile);
+  syncProfile();
+
+  photoInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = document.getElementById("posterPhoto");
+      img.src = reader.result;
+      img.classList.add("show");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Signature pad drawing
+  let drawing = false, hasDrawnSig = false;
+  sigCtx.strokeStyle = "#0f172a";
+  sigCtx.lineWidth = 2;
+  sigCtx.lineCap = "round";
+
+  function getPos(e) {
+    const r = sigCanvas.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return { x: (p.clientX - r.left) * (sigCanvas.width / r.width), y: (p.clientY - r.top) * (sigCanvas.height / r.height) };
+  }
+  function startDraw(e) { drawing = true; const p = getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }
+  function moveDraw(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); hasDrawnSig = true; }
+  function endDraw() {
+    if (!drawing) return;
+    drawing = false;
+    if (hasDrawnSig) {
+      sigImg.src = sigCanvas.toDataURL("image/png");
+      sigImg.classList.add("show");
+    }
+  }
+  sigCanvas.addEventListener("mousedown", startDraw);
+  sigCanvas.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
+  sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+  window.addEventListener("touchend", endDraw);
+
+  document.getElementById("clearSigBtn").onclick = () => {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    hasDrawnSig = false;
+    sigImg.removeAttribute("src");
+    sigImg.classList.remove("show");
+  };
+
+  function matchFeature(props) {
+    const keys = [
+      props.upazila_id, props.ADM3_EN, props.upazila,
+      props.district_id, props.ADM2_EN, props.NAME_2, props.district,
+      props.division_id, props.ADM1_EN, props.division,
+      props.name, props.bn_name
+    ].filter(Boolean).map(norm);
+
+    const upa = upazilas.find(u => keys.includes(norm(u.id)) || keys.includes(norm(u.name)) || keys.includes(norm(u.bn_name)));
+    const dist = districts.find(d =>
+      (upa && String(d.id) === String(upa.district_id)) ||
+      keys.includes(norm(d.id)) || keys.includes(norm(d.name)) || keys.includes(norm(d.bn_name))
+    );
+    const div = divisions.find(v =>
+      (dist && String(v.id) === String(dist.division_id)) ||
+      keys.includes(norm(v.id)) || keys.includes(norm(v.name)) || keys.includes(norm(v.bn_name))
+    );
+    return { div, dist, upa };
+  }
+
+  function getActiveKey(m) {
+    if (currentMode === "division") return m.div ? String(m.div.id) : null;
+    if (currentMode === "upazila") return m.upa ? String(m.upa.id) : (m.dist ? String(m.dist.id) : null);
+    return m.dist ? String(m.dist.id) : null;
+  }
+
+  function getCatalog() {
+    if (currentMode === "division") return divisions;
+    if (currentMode === "upazila") return upazilas;
+    return districts;
+  }
+
+  function saveSelections() {
+    localStorage.setItem("bd_map_mode", currentMode);
+    localStorage.setItem("bd_sel_" + currentMode, JSON.stringify([...selected[currentMode]]));
+  }
+
+  function toggleItem(id) {
+    const k = String(id);
+    const set = selected[currentMode];
+    set.has(k) ? set.delete(k) : set.add(k);
+    saveSelections();
+    redraw();
+  }
+
+  function redraw() {
+    const set = selected[currentMode];
+    const catalog = getCatalog();
+    const labelText = currentMode === "division" ? "বিভাগ" : currentMode === "upazila" ? "থানা/উপজেলা" : "জেলা";
+
+    document.getElementById("modePill").textContent = `${labelText} মোড`;
+    document.getElementById("countNum").textContent = toBn(set.size);
+    document.getElementById("countDen").textContent = `/${toBn(catalog.length || 64)}`;
+    document.getElementById("selectionSummary").textContent = `${toBn(set.size)}/${toBn(catalog.length)} ${labelText} নির্বাচিত`;
+
     labelLayer.clearLayers();
-
-    // ১. একই জেলার সব ফিচার একসাথে স্টাইল হবে
-    geoLayer.eachLayer(layer => {
-      const d = layer.feature._district;
-      const active = d && visited.has(String(d.id));
-      layer.setStyle({
-        fillColor: active ? "#0f766e" : "#ddd2c2",
-        color: "#ffffff",
-        weight: 0.9,
-        fillOpacity: active ? 0.95 : 0.85
+    if (geoLayer) {
+      geoLayer.eachLayer(layer => {
+        const key = getActiveKey(layer.feature._match || {});
+        const active = key && set.has(key);
+        layer.setStyle({
+          fillColor: active ? "#0f766e" : "#ddd1bf",
+          color: "#ffffff",
+          weight: currentMode === "division" ? 1.8 : currentMode === "district" ? 1.1 : 0.65,
+          fillOpacity: active ? 0.94 : 0.85
+        });
       });
-    });
+    }
 
-    // ২. প্রতিটি সিলেক্টেড জেলার জন্য মাত্র ১টি লেবেল ও ডট
     if (toggleLabels.checked) {
-      visited.forEach(id => {
-        const d = districts.find(x => String(x.id) === String(id));
-        const bounds = districtBoundsMap.get(String(id));
-        if (!d || !bounds || !bounds.isValid()) return;
+      const mapKey = `${currentMode}:`;
+      set.forEach(id => {
+        const item = catalog.find(x => String(x.id) === String(id));
+        const bounds = boundsByKey.get(mapKey + id);
+        if (!item || !bounds || !bounds.isValid()) return;
         const center = bounds.getCenter();
         L.marker(center, {
           interactive: false,
           icon: L.divIcon({
-            className: "district-pin-label",
-            html: `<div class="txt">${d.bn_name || d.name}</div><div class="dot"></div>`
+            className: "pin-label",
+            html: `<span>${item.bn_name || item.name}</span><i></i>`
           })
         }).addTo(labelLayer);
       });
     }
 
-    document.getElementById("visitedCount").textContent = toBn(visited.size);
-    renderSidebar();
+    renderSelector();
   }
 
-  function toggleDistrict(id) {
-    const k = String(id);
-    visited.has(k) ? visited.delete(k) : visited.add(k);
-    localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
-    redrawMap();
-  }
-
-  function renderSidebar() {
+  function renderSelector() {
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const wrap = document.getElementById("divisionList");
+    const wrap = document.getElementById("selectorList");
+    const set = selected[currentMode];
     wrap.innerHTML = "";
 
-    divisions.forEach(div => {
-      const list = districts.filter(d => String(d.division_id) === String(div.id));
-      const filtered = q
-        ? list.filter(d => (d.bn_name || "").toLowerCase().includes(q) || (d.name || "").toLowerCase().includes(q))
-        : list;
-      if (!filtered.length) return;
-
-      const selectedCount = list.filter(d => visited.has(String(d.id))).length;
-      const group = document.createElement("div");
-      group.className = "division-group";
-      group.innerHTML = `
-        <div class="division-header">
-          <span>${div.bn_name || div.name} (${toBn(selectedCount)}/${toBn(list.length)})</span>
-          <button type="button" class="link-btn" data-div="${div.id}">সব বাছাই</button>
-        </div>
-      `;
-
+    if (currentMode === "division") {
+      const card = document.createElement("div");
+      card.className = "group-card";
       const chips = document.createElement("div");
-      chips.className = "chip-wrap";
-      filtered.forEach(d => {
+      chips.className = "chips";
+      divisions.filter(d => !q || (d.bn_name || d.name || "").toLowerCase().includes(q)).forEach(d => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "chip" + (visited.has(String(d.id)) ? " selected" : "");
+        b.className = "chip" + (set.has(String(d.id)) ? " active" : "");
         b.textContent = d.bn_name || d.name;
-        b.onclick = () => toggleDistrict(d.id);
+        b.onclick = () => toggleItem(d.id);
         chips.appendChild(b);
       });
-      group.appendChild(chips);
-      wrap.appendChild(group);
+      card.appendChild(chips);
+      wrap.appendChild(card);
+      return;
+    }
 
-      group.querySelector("[data-div]").onclick = () => {
-        list.forEach(d => visited.add(String(d.id)));
-        localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
-        redrawMap();
+    divisions.forEach(div => {
+      const children = currentMode === "upazila"
+        ? upazilas.filter(u => {
+            const dist = districts.find(d => String(d.id) === String(u.district_id));
+            return dist && String(dist.division_id) === String(div.id);
+          })
+        : districts.filter(d => String(d.division_id) === String(div.id));
+
+      const filtered = q
+        ? children.filter(x => (x.bn_name || "").toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q))
+        : children;
+      if (!filtered.length) return;
+
+      const activeInGroup = children.filter(x => set.has(String(x.id))).length;
+      const card = document.createElement("div");
+      card.className = "group-card";
+      card.innerHTML = `
+        <div class="group-head">
+          <span>${div.bn_name || div.name} (${toBn(activeInGroup)}/${toBn(children.length)})</span>
+          <button type="button" class="link-btn" data-all="${div.id}">সব</button>
+        </div>
+      `;
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      filtered.slice(0, 120).forEach(x => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (set.has(String(x.id)) ? " active" : "");
+        b.textContent = x.bn_name || x.name;
+        b.onclick = () => toggleItem(x.id);
+        chips.appendChild(b);
+      });
+      card.appendChild(chips);
+      wrap.appendChild(card);
+
+      card.querySelector("[data-all]").onclick = () => {
+        children.forEach(x => set.add(String(x.id)));
+        saveSelections();
+        redraw();
       };
     });
   }
 
-  document.getElementById("searchInput").addEventListener("input", renderSidebar);
-  toggleLabels.addEventListener("change", redrawMap);
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentMode = btn.dataset.mode;
+      redraw();
+    });
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderSelector);
+  toggleLabels.addEventListener("change", redraw);
+  document.getElementById("zoomInBtn").onclick = () => map.zoomIn();
+  document.getElementById("zoomOutBtn").onclick = () => map.zoomOut();
+  document.getElementById("fitBtn").onclick = () => bdBounds && map.fitBounds(bdBounds, { padding: [8, 8] });
+
   document.getElementById("selectAllBtn").onclick = () => {
-    districts.forEach(d => visited.add(String(d.id)));
-    localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
-    redrawMap();
+    getCatalog().forEach(x => selected[currentMode].add(String(x.id)));
+    saveSelections();
+    redraw();
   };
   document.getElementById("clearAllBtn").onclick = () => {
-    visited.clear();
-    localStorage.setItem("bd_visited_districts", "[]");
-    redrawMap();
+    selected[currentMode].clear();
+    saveSelections();
+    redraw();
   };
 
-  async function downloadImage(format) {
-    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, backgroundColor: "#f5efe6" });
+  async function exportCard(format) {
+    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, useCORS: true, backgroundColor: "#f6f0e6" });
+    const slug = (nameInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
     const a = document.createElement("a");
-    const slug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
-    a.download = `${slug}-travel-map.${format === "jpeg" ? "jpg" : "png"}`;
+    a.download = `${slug}-${currentMode}-map.${format === "jpeg" ? "jpg" : "png"}`;
     a.href = canvas.toDataURL(`image/${format}`, 0.95);
     a.click();
   }
 
-  async function downloadPDF() {
-    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, backgroundColor: "#f5efe6" });
+  async function exportPDF() {
+    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, useCORS: true, backgroundColor: "#f6f0e6" });
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const w = pdf.internal.pageSize.getWidth() - 16;
     const h = (canvas.height * w) / canvas.width;
     pdf.addImage(canvas.toDataURL("image/png"), "PNG", 8, 8, w, h);
-    const slug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
-    pdf.save(`${slug}-travel-map.pdf`);
+    const slug = (nameInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
+    pdf.save(`${slug}-${currentMode}-map.pdf`);
   }
 
-  const unwrap = (raw, k) => Array.isArray(raw) ? raw : (raw && Array.isArray(raw[k])) ? raw[k] : Object.values(raw || {}).find(Array.isArray) || [];
-
   async function init() {
-    const [divRes, distRes, geoRes] = await Promise.all([
+    const [divRes, distRes, upaRes, geoRes] = await Promise.all([
       fetch("data/bd-divisions.json"),
       fetch("data/bd-districts.json"),
+      fetch("data/bd-upazilas.json").catch(() => null),
       fetch("data/bangladesh.geojson")
     ]);
+
     divisions = unwrap(await divRes.json(), "divisions");
     districts = unwrap(await distRes.json(), "districts");
+    if (upaRes && upaRes.ok) upazilas = unwrap(await upaRes.json(), "upazilas");
     const geo = await geoRes.json();
 
     geoLayer = L.geoJSON(geo, {
       onEachFeature: (feature, layer) => {
-        const d = matchDistrict(feature.properties || {});
-        feature._district = d;
-        if (d) {
-          const id = String(d.id);
-          const prev = districtBoundsMap.get(id);
-          const b = layer.getBounds();
-          districtBoundsMap.set(id, prev ? prev.extend(b) : b);
-          layer.on("click", () => toggleDistrict(d.id));
-          layer.bindTooltip(d.bn_name || d.name, { sticky: true });
+        const match = matchFeature(feature.properties || {});
+        feature._match = match;
+        const b = layer.getBounds();
+
+        if (match.div) {
+          const k = "division:" + match.div.id;
+          boundsByKey.set(k, boundsByKey.has(k) ? boundsByKey.get(k).extend(b) : b);
         }
+        if (match.dist) {
+          const k = "district:" + match.dist.id;
+          boundsByKey.set(k, boundsByKey.has(k) ? boundsByKey.get(k).extend(b) : b);
+        }
+        if (match.upa) {
+          const k = "upazila:" + match.upa.id;
+          boundsByKey.set(k, boundsByKey.has(k) ? boundsByKey.get(k).extend(b) : b);
+        }
+
+        const label = (match.dist?.bn_name || match.dist?.name || feature.properties?.name || "");
+        if (label) layer.bindTooltip(label, { sticky: true });
+
+        layer.on("click", () => {
+          const activeId = getActiveKey(match);
+          if (activeId) toggleItem(activeId);
+        });
       }
     }).addTo(map);
 
-    map.fitBounds(geoLayer.getBounds(), { padding: [6, 6] });
-    redrawMap();
+    bdBounds = geoLayer.getBounds();
+    map.fitBounds(bdBounds, { padding: [8, 8] });
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
+    redraw();
   }
 
   init();
