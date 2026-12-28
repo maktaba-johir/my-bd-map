@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমার বাংলাদেশ — ভ্রমণ ম্যাপ (my-bd-map)</title>
+  <title>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f3f6f4;
       --surface: #ffffff;
       --card-bg: #f5efe6;
       --primary: #0f766e;
@@ -18,19 +18,16 @@
       --muted: #6b7280;
       --border: #e5e7eb;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      font-family: 'Hind Siliguri', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-
-    /* Top Header */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -39,38 +36,16 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 1000;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 18px;
-    }
-    .brand h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+    .brand h1 { margin: 0; font-size: 18px; }
     .brand p { margin: 0; font-size: 12px; color: var(--muted); }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -79,270 +54,148 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .btn:hover { background: #f3f4f6; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Main Layout */
     main {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 18px;
       padding: 18px;
-      flex: 1;
-      max-width: 1440px;
+      max-width: 1400px;
       width: 100%;
       margin: 0 auto;
+      flex: 1;
     }
-
-    /* Left Sidebar */
     aside {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       height: calc(100vh - 102px);
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
       position: sticky;
-      top: 84px;
+      top: 82px;
     }
     .search-box {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #f9fafb;
       font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      margin-bottom: 10px;
     }
-    .search-box:focus { border-color: var(--primary); background: #fff; }
-
-    .bulk-links {
-      display: flex;
-      gap: 14px;
-      font-size: 13px;
-    }
+    .bulk-links { display: flex; gap: 14px; margin-bottom: 12px; font-size: 13px; }
     .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--primary);
-      text-decoration: underline;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      background: none; border: none; padding: 0;
+      color: var(--primary); text-decoration: underline;
+      cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 600;
     }
     .link-btn.danger { color: #b91c1c; }
-
     .division-group { margin-bottom: 12px; }
     .division-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #374151;
     }
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-size: 12.5px;
-      cursor: pointer;
-      color: #374151;
-      transition: 0.15s;
+      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 12px; cursor: pointer;
     }
-    .chip:hover { border-color: var(--primary); }
     .chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      font-weight: 600;
+      background: var(--accent-soft); border-color: var(--primary);
+      color: var(--primary-dark); font-weight: 700;
     }
 
-    /* Right Workspace */
-    .workspace {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      align-items: center;
-    }
+    .workspace { display: flex; flex-direction: column; gap: 12px; align-items: center; }
     .controls-bar {
-      width: 100%;
-      max-width: 780px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      width: 100%; max-width: 760px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
     }
     .name-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      flex: 1; min-width: 200px; padding: 8px 12px;
+      border-radius: 9px; border: 1px solid var(--border); font-family: inherit;
     }
-    .name-input:focus { border-color: var(--primary); }
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    /* Exportable Map Card */
     #exportCard {
-      width: 100%;
-      max-width: 780px;
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 26px 26px 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e6dccd;
-      position: relative;
+      width: 100%; max-width: 760px; background: var(--card-bg);
+      border-radius: 20px; padding: 24px; border: 1px solid #e6dccd;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.06);
     }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-    .card-subtitle {
-      font-size: 13px;
-      color: #6b7280;
-      margin: 0;
-    }
-    .card-title {
-      font-size: 30px;
-      font-weight: 700;
-      margin: 2px 0 0;
-      color: #111827;
-      line-height: 1.2;
-    }
-    .traveler-name {
-      margin: 4px 0 0;
-      font-size: 15px;
-      color: var(--primary-dark);
-      font-weight: 600;
-      min-height: 22px;
-    }
-    .counter-box {
-      font-size: 34px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1;
-      text-align: right;
-    }
-    .counter-box span {
-      font-size: 20px;
-      color: #6b7280;
-      font-weight: 600;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .card-subtitle { margin: 0; font-size: 13px; color: var(--muted); }
+    .card-title { margin: 2px 0 0; font-size: 30px; font-weight: 700; color: #111827; }
+    .traveler-name { margin: 4px 0 0; font-size: 15px; font-weight: 700; color: var(--primary-dark); min-height: 22px; }
+    .counter-box { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; }
+    .counter-box span { font-size: 20px; color: var(--muted); }
 
-    #map {
-      width: 100%;
-      height: 540px;
-      background: transparent !important;
-      border-radius: 12px;
-    }
-    .district-label {
+    #map { width: 100%; height: 610px; background: transparent !important; }
+    .district-pin-label {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+    .district-pin-label .txt {
       font-family: 'Hind Siliguri', sans-serif;
       font-size: 11px;
       font-weight: 700;
       color: #064e3b;
-      text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
-      pointer-events: none;
+      text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff;
     }
-
+    .district-pin-label .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #dc2626; border: 1.5px solid #fff; margin-top: 1px;
+    }
     .card-footer {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #6b7280;
-      border-top: 1px solid #dfd3c3;
-      padding-top: 10px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid #dfd3c3;
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
     }
 
     @media (max-width: 960px) {
       main { grid-template-columns: 1fr; }
-      aside { height: auto; max-height: 360px; position: static; }
-      #map { height: 420px; }
+      aside { height: auto; max-height: 330px; position: static; }
+      #map { height: 480px; }
     }
-
     @media print {
       header, aside, .controls-bar { display: none !important; }
-      main { display: block; padding: 0; }
       #exportCard { box-shadow: none; border: none; max-width: 100%; }
     }
   </style>
 </head>
 <body>
-
 <header>
   <div class="brand">
-    <div class="brand-icon">ম</div>
-    <div>
-      <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
-      <p>ভ্রমণ করা জেলা নির্বাচন করে PNG, JPG বা PDF ডাউনলোড করুন</p>
-    </div>
+    <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
+    <p>প্রতিটি জেলা আলাদাভাবে সিলেক্ট করে PNG, JPG বা PDF ডাউনলোড করুন</p>
   </div>
   <div class="actions">
-    <button class="btn" onclick="downloadImage('png')">PNG ডাউনলোড</button>
-    <button class="btn" onclick="downloadImage('jpeg')">JPG ডাউনলোড</button>
-    <button class="btn btn-primary" onclick="downloadPDF()">PDF ডাউনলোড</button>
+    <button class="btn" onclick="downloadImage('png')">PNG</button>
+    <button class="btn" onclick="downloadImage('jpeg')">JPG</button>
+    <button class="btn btn-primary" onclick="downloadPDF()">PDF</button>
     <button class="btn" onclick="window.print()">প্রিন্ট</button>
   </div>
 </header>
 
 <main>
-  <!-- Left District Selector -->
   <aside>
     <input type="text" id="searchInput" class="search-box" placeholder="জেলা খুঁজুন..." />
     <div class="bulk-links">
-      <button class="link-btn" id="selectAllBtn">সব বাছাই করুন</button>
-      <button class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
+      <button type="button" class="link-btn" id="selectAllBtn">সব বাছাই করুন</button>
+      <button type="button" class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
     </div>
-    <div id="divisionList">ডেটা লোড হচ্ছে...</div>
+    <div id="divisionList">লোড হচ্ছে...</div>
   </aside>
 
-  <!-- Right Map Poster Workspace -->
   <section class="workspace">
     <div class="controls-bar">
       <input type="text" id="travelerInput" class="name-input" placeholder="আপনার নাম লিখুন (ম্যাপে দেখাবে)" />
-      <label class="checkbox-label">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
         <input type="checkbox" id="toggleLabels" checked /> জেলার নাম দেখান
       </label>
     </div>
@@ -354,258 +207,206 @@
           <h2 class="card-title">আমার বাংলাদেশ</h2>
           <p class="traveler-name" id="displayTravelerName"></p>
         </div>
-        <div class="counter-box">
-          <span id="visitedCount" style="color: var(--primary); font-size: 36px;">০</span><span>/৬৪</span>
-        </div>
+        <div class="counter-box"><span id="visitedCount">০</span><span>/৬৪</span></div>
       </div>
-
       <div id="map"></div>
-
       <div class="card-footer">
-        <span id="footerStatus">ম্যাপের যেকোনো জেলায় ক্লিক করে সিলেক্ট করুন</span>
+        <span>জেলায় ক্লিক করে সিলেক্ট/আনসিলেক্ট করুন</span>
         <span>my-bd-map • রাহবার</span>
       </div>
     </div>
   </section>
 </main>
 
-<!-- Libraries -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
 <script>
-  const toBnNumber = (num) => String(num).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const toBn = (n) => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
 
   const map = L.map("map", {
-    zoomControl: false,
-    attributionControl: false,
-    scrollWheelZoom: false,
-    doubleClickZoom: false,
-    dragging: false,
-    boxZoom: false
-  }).setView([23.75, 90.35], 7);
+    zoomControl: false, attributionControl: false,
+    scrollWheelZoom: false, doubleClickZoom: false, dragging: false, boxZoom: false
+  }).setView([23.7, 90.35], 7);
 
   let divisions = [];
   let districts = [];
   let geoLayer = null;
-  let labelLayer = L.layerGroup().addTo(map);
-  const visitedIds = new Set(JSON.parse(localStorage.getItem("bd_visited_districts") || "[]"));
+  const labelLayer = L.layerGroup().addTo(map);
+  const districtBoundsMap = new Map(); // districtId -> L.LatLngBounds (সব সাব-পলিগন মিলিয়ে)
+  const visited = new Set(JSON.parse(localStorage.getItem("bd_visited_districts") || "[]"));
 
-  const savedName = localStorage.getItem("bd_traveler_name") || "";
   const travelerInput = document.getElementById("travelerInput");
   const displayTravelerName = document.getElementById("displayTravelerName");
   const toggleLabels = document.getElementById("toggleLabels");
 
-  travelerInput.value = savedName;
-  updateTravelerName();
+  travelerInput.value = localStorage.getItem("bd_traveler_name") || "";
+  const syncName = () => {
+    const v = travelerInput.value.trim();
+    displayTravelerName.textContent = v ? `ভ্রমণকারী: ${v}` : "";
+    localStorage.setItem("bd_traveler_name", v);
+  };
+  travelerInput.addEventListener("input", syncName);
+  syncName();
 
-  function updateTravelerName() {
-    const val = travelerInput.value.trim();
-    displayTravelerName.textContent = val ? `ভ্রমণকারী: ${val}` : "";
-    localStorage.setItem("bd_traveler_name", val);
-  }
-  travelerInput.addEventListener("input", updateTravelerName);
-
-  function saveState() {
-    localStorage.setItem("bd_visited_districts", JSON.stringify([...visitedIds]));
-  }
-
-  function normalizeText(str) {
-    return String(str || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
-  }
-
-  function findDistrictFromProps(props) {
-    const candidates = [
-      props.district_id, props.ADM2_EN, props.NAME_2, props.district, props.name, props.bn_name
-    ].filter(Boolean).map(normalizeText);
-
+  function matchDistrict(props) {
+    const keys = [props.district_id, props.ADM2_EN, props.NAME_2, props.district, props.name, props.bn_name]
+      .filter(Boolean).map(norm);
     return districts.find(d =>
-      candidates.includes(normalizeText(d.id)) ||
-      candidates.includes(normalizeText(d.name)) ||
-      candidates.includes(normalizeText(d.bn_name))
+      keys.includes(norm(d.id)) || keys.includes(norm(d.name)) || keys.includes(norm(d.bn_name))
     );
   }
 
-  function updateMapStyles() {
+  function redrawMap() {
     if (!geoLayer) return;
     labelLayer.clearLayers();
 
+    // ১. একই জেলার সব ফিচার একসাথে স্টাইল হবে
     geoLayer.eachLayer(layer => {
-      const dist = layer.feature._matchedDistrict;
-      const isSelected = dist && visitedIds.has(String(dist.id));
-
+      const d = layer.feature._district;
+      const active = d && visited.has(String(d.id));
       layer.setStyle({
-        fillColor: isSelected ? "#0f766e" : "#ddd2c2",
+        fillColor: active ? "#0f766e" : "#ddd2c2",
         color: "#ffffff",
-        weight: 1.2,
-        fillOpacity: isSelected ? 0.95 : 0.85
+        weight: 0.9,
+        fillOpacity: active ? 0.95 : 0.85
       });
+    });
 
-      if (isSelected && toggleLabels.checked && dist) {
-        const center = layer.getBounds().getCenter();
+    // ২. প্রতিটি সিলেক্টেড জেলার জন্য মাত্র ১টি লেবেল ও ডট
+    if (toggleLabels.checked) {
+      visited.forEach(id => {
+        const d = districts.find(x => String(x.id) === String(id));
+        const bounds = districtBoundsMap.get(String(id));
+        if (!d || !bounds || !bounds.isValid()) return;
+        const center = bounds.getCenter();
         L.marker(center, {
           interactive: false,
           icon: L.divIcon({
-            className: "district-label",
-            html: dist.bn_name || dist.name,
-            iconSize: [70, 18],
-            iconAnchor: [35, 9]
+            className: "district-pin-label",
+            html: `<div class="txt">${d.bn_name || d.name}</div><div class="dot"></div>`
           })
         }).addTo(labelLayer);
-      }
-    });
+      });
+    }
 
-    document.getElementById("visitedCount").textContent = toBnNumber(visitedIds.size);
+    document.getElementById("visitedCount").textContent = toBn(visited.size);
     renderSidebar();
   }
 
   function toggleDistrict(id) {
-    const key = String(id);
-    if (visitedIds.has(key)) visitedIds.delete(key);
-    else visitedIds.add(key);
-    saveState();
-    updateMapStyles();
+    const k = String(id);
+    visited.has(k) ? visited.delete(k) : visited.add(k);
+    localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
+    redrawMap();
   }
 
   function renderSidebar() {
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const container = document.getElementById("divisionList");
-    container.innerHTML = "";
+    const wrap = document.getElementById("divisionList");
+    wrap.innerHTML = "";
 
     divisions.forEach(div => {
-      const divDistricts = districts.filter(d => String(d.division_id) === String(div.id));
+      const list = districts.filter(d => String(d.division_id) === String(div.id));
       const filtered = q
-        ? divDistricts.filter(d =>
-            (d.bn_name || "").toLowerCase().includes(q) ||
-            (d.name || "").toLowerCase().includes(q)
-          )
-        : divDistricts;
-
+        ? list.filter(d => (d.bn_name || "").toLowerCase().includes(q) || (d.name || "").toLowerCase().includes(q))
+        : list;
       if (!filtered.length) return;
 
-      const selectedInDiv = divDistricts.filter(d => visitedIds.has(String(d.id))).length;
+      const selectedCount = list.filter(d => visited.has(String(d.id))).length;
       const group = document.createElement("div");
       group.className = "division-group";
-
       group.innerHTML = `
         <div class="division-header">
-          <span>${div.bn_name || div.name} বিভাগ (${toBnNumber(selectedInDiv)}/${toBnNumber(divDistricts.length)})</span>
+          <span>${div.bn_name || div.name} (${toBn(selectedCount)}/${toBn(list.length)})</span>
           <button type="button" class="link-btn" data-div="${div.id}">সব বাছাই</button>
         </div>
       `;
 
-      const chipWrap = document.createElement("div");
-      chipWrap.className = "chip-wrap";
-
+      const chips = document.createElement("div");
+      chips.className = "chip-wrap";
       filtered.forEach(d => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (visitedIds.has(String(d.id)) ? " selected" : "");
-        btn.textContent = d.bn_name || d.name;
-        btn.onclick = () => toggleDistrict(d.id);
-        chipWrap.appendChild(btn);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (visited.has(String(d.id)) ? " selected" : "");
+        b.textContent = d.bn_name || d.name;
+        b.onclick = () => toggleDistrict(d.id);
+        chips.appendChild(b);
       });
-
-      group.appendChild(chipWrap);
-      container.appendChild(group);
+      group.appendChild(chips);
+      wrap.appendChild(group);
 
       group.querySelector("[data-div]").onclick = () => {
-        divDistricts.forEach(d => visitedIds.add(String(d.id)));
-        saveState();
-        updateMapStyles();
+        list.forEach(d => visited.add(String(d.id)));
+        localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
+        redrawMap();
       };
     });
   }
 
   document.getElementById("searchInput").addEventListener("input", renderSidebar);
-  toggleLabels.addEventListener("change", updateMapStyles);
-
+  toggleLabels.addEventListener("change", redrawMap);
   document.getElementById("selectAllBtn").onclick = () => {
-    districts.forEach(d => visitedIds.add(String(d.id)));
-    saveState();
-    updateMapStyles();
+    districts.forEach(d => visited.add(String(d.id)));
+    localStorage.setItem("bd_visited_districts", JSON.stringify([...visited]));
+    redrawMap();
   };
-
   document.getElementById("clearAllBtn").onclick = () => {
-    visitedIds.clear();
-    saveState();
-    updateMapStyles();
+    visited.clear();
+    localStorage.setItem("bd_visited_districts", "[]");
+    redrawMap();
   };
 
   async function downloadImage(format) {
-    const card = document.getElementById("exportCard");
-    const canvas = await html2canvas(card, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#f5efe6"
-    });
-    const link = document.createElement("a");
-    const nameSlug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
-    link.download = `${nameSlug}-travel-map.${format === "jpeg" ? "jpg" : "png"}`;
-    link.href = canvas.toDataURL(`image/${format}`, 0.95);
-    link.click();
+    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, backgroundColor: "#f5efe6" });
+    const a = document.createElement("a");
+    const slug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
+    a.download = `${slug}-travel-map.${format === "jpeg" ? "jpg" : "png"}`;
+    a.href = canvas.toDataURL(`image/${format}`, 0.95);
+    a.click();
   }
 
   async function downloadPDF() {
-    const card = document.getElementById("exportCard");
-    const canvas = await html2canvas(card, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#f5efe6"
-    });
-    const imgData = canvas.toDataURL("image/png");
+    const canvas = await html2canvas(document.getElementById("exportCard"), { scale: 2, backgroundColor: "#f5efe6" });
     const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({
-      orientation: "portrait",
-      unit: "mm",
-      format: "a4"
-    });
-    const pdfWidth = pdf.internal.pageSize.getWidth() - 16;
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-    pdf.addImage(imgData, "PNG", 8, 8, pdfWidth, pdfHeight);
-    const nameSlug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
-    pdf.save(`${nameSlug}-travel-map.pdf`);
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    const w = pdf.internal.pageSize.getWidth() - 16;
+    const h = (canvas.height * w) / canvas.width;
+    pdf.addImage(canvas.toDataURL("image/png"), "PNG", 8, 8, w, h);
+    const slug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
+    pdf.save(`${slug}-travel-map.pdf`);
   }
 
-  function unwrapJson(raw, key) {
-    if (Array.isArray(raw)) return raw;
-    if (raw && Array.isArray(raw[key])) return raw[key];
-    for (const v of Object.values(raw || {})) {
-      if (Array.isArray(v)) return v;
-    }
-    return [];
-  }
+  const unwrap = (raw, k) => Array.isArray(raw) ? raw : (raw && Array.isArray(raw[k])) ? raw[k] : Object.values(raw || {}).find(Array.isArray) || [];
 
   async function init() {
-    try {
-      const [divRes, distRes, geoRes] = await Promise.all([
-        fetch("data/bd-divisions.json"),
-        fetch("data/bd-districts.json"),
-        fetch("data/bangladesh.geojson")
-      ]);
+    const [divRes, distRes, geoRes] = await Promise.all([
+      fetch("data/bd-divisions.json"),
+      fetch("data/bd-districts.json"),
+      fetch("data/bangladesh.geojson")
+    ]);
+    divisions = unwrap(await divRes.json(), "divisions");
+    districts = unwrap(await distRes.json(), "districts");
+    const geo = await geoRes.json();
 
-      divisions = unwrapJson(await divRes.json(), "divisions");
-      districts = unwrapJson(await distRes.json(), "districts");
-      const geoData = await geoRes.json();
-
-      geoLayer = L.geoJSON(geoData, {
-        onEachFeature: (feature, layer) => {
-          const matched = findDistrictFromProps(feature.properties || {});
-          feature._matchedDistrict = matched;
-          if (matched) {
-            layer.on("click", () => toggleDistrict(matched.id));
-            layer.bindTooltip(matched.bn_name || matched.name, { sticky: true });
-          }
+    geoLayer = L.geoJSON(geo, {
+      onEachFeature: (feature, layer) => {
+        const d = matchDistrict(feature.properties || {});
+        feature._district = d;
+        if (d) {
+          const id = String(d.id);
+          const prev = districtBoundsMap.get(id);
+          const b = layer.getBounds();
+          districtBoundsMap.set(id, prev ? prev.extend(b) : b);
+          layer.on("click", () => toggleDistrict(d.id));
+          layer.bindTooltip(d.bn_name || d.name, { sticky: true });
         }
-      }).addTo(map);
+      }
+    }).addTo(map);
 
-      map.fitBounds(geoLayer.getBounds(), { padding: [12, 12] });
-      updateMapStyles();
-    } catch (err) {
-      document.getElementById("divisionList").textContent = "ডেটা লোড করতে সমস্যা হয়েছে। data/ ফোল্ডারের ফাইলনাম চেক করুন।";
-      console.error(err);
-    }
+    map.fitBounds(geoLayer.getBounds(), { padding: [6, 6] });
+    redrawMap();
   }
 
   init();
