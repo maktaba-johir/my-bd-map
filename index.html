@@ -7,20 +7,37 @@
   <style>
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      max-width: 960px;
-      margin: 40px auto;
+      max-width: 980px;
+      margin: 36px auto;
       padding: 0 16px;
       line-height: 1.6;
       color: #1f2937;
     }
-    h1 { margin-bottom: 8px; }
+    h1 { margin-bottom: 6px; }
     .muted { color: #6b7280; margin-top: 0; }
-    .card {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .file-card {
       border: 1px solid #e5e7eb;
       border-radius: 10px;
-      padding: 16px;
-      margin-top: 16px;
+      padding: 12px;
       background: #f9fafb;
+    }
+    .file-card strong { display: block; margin-bottom: 4px; word-break: break-word; }
+    .ok { color: #047857; font-size: 13px; }
+    .err { color: #b91c1c; font-size: 13px; }
+    .links { margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+    button {
+      cursor: pointer;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
     }
     pre {
       background: #111827;
@@ -29,59 +46,87 @@
       border-radius: 8px;
       overflow-x: auto;
       font-size: 13px;
+      margin-top: 16px;
+      max-height: 420px;
     }
-    code { font-family: ui-monospace, Consolas, monospace; }
   </style>
 </head>
 <body>
   <h1>my-bd-map</h1>
-  <p class="muted">বাংলাদেশের JSON ও GeoJSON ডেটাসেটের সাধারণ ওভারভিউ পেজ।</p>
+  <p class="muted">বাংলাদেশের JSON ও GeoJSON ডেটাসেট ডিরেক্টরি।</p>
 
-  <div class="card">
-    <strong>ফাইল স্ট্যাটাস:</strong>
-    <ul id="status-list">
-      <li><code>data/</code> ফোল্ডার প্রস্তুত</li>
-      <li>লোকাল সার্ভার দিয়ে খুললে নিচে ডেটার সারসংক্ষেপ দেখা যাবে</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <strong>প্রিভিউ / লগ:</strong>
-    <pre id="output">লোড হচ্ছে...</pre>
-  </div>
+  <div id="grid" class="grid"></div>
+  <pre id="output">ফাইলগুলো যাচাই করা হচ্ছে...</pre>
 
   <script>
-    const filesToCheck = [
-      "data/dhaka-city.json",
-      "data/upazilas.geojson"
+    const files = [
+      "data/bangladesh.geojson",
+      "data/bd-bazars.geojson",
+      "data/bd-districts.json",
+      "data/bd-divisions.json",
+      "data/bd-major-routes.geojson",
+      "data/bd-postcodes.json",
+      "data/bd-upazilas.json",
+      "data/dhaka-city.json"
     ];
 
-    async function inspectFiles() {
-      const output = document.getElementById("output");
-      const results = [];
+    const grid = document.getElementById("grid");
+    const output = document.getElementById("output");
+    const summary = [];
 
-      for (const path of filesToCheck) {
+    function describeData(data) {
+      if (Array.isArray(data)) return `Array (${data.length} items)`;
+      if (data && data.type === "FeatureCollection" && Array.isArray(data.features)) {
+        return `FeatureCollection (${data.features.length} features)`;
+      }
+      return "JSON object";
+    }
+
+    async function loadAll() {
+      for (const path of files) {
+        const card = document.createElement("div");
+        card.className = "file-card";
+        const fullUrl = new URL(path, window.location.href).href;
+
         try {
           const res = await fetch(path);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          const info = describeData(data);
 
-          if (Array.isArray(data)) {
-            results.push(`${path}: Array (${data.length} items)`);
-          } else if (data.type === "FeatureCollection" && Array.isArray(data.features)) {
-            results.push(`${path}: FeatureCollection (${data.features.length} features)`);
-          } else {
-            results.push(`${path}: JSON loaded`);
-          }
+          summary.push(`${path} -> ${info}`);
+          card.innerHTML = `
+            <strong>${path.replace("data/", "")}</strong>
+            <div class="ok">${info}</div>
+            <div class="links">
+              <a href="${path}" target="_blank" rel="noopener">ওপেন</a>
+              <button type="button" data-url="${fullUrl}">URL কপি</button>
+            </div>
+          `;
         } catch (err) {
-          results.push(`${path}: লোড করা যায়নি (${err.message})`);
+          summary.push(`${path} -> Error: ${err.message}`);
+          card.innerHTML = `
+            <strong>${path.replace("data/", "")}</strong>
+            <div class="err">লোড হয়নি (${err.message})</div>
+            <div class="links"><a href="${path}" target="_blank" rel="noopener">চেক করুন</a></div>
+          `;
         }
+        grid.appendChild(card);
       }
 
-      output.textContent = results.join("\n");
+      output.textContent = summary.join("\n");
+
+      grid.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-url]");
+        if (!btn) return;
+        await navigator.clipboard.writeText(btn.dataset.url);
+        const old = btn.textContent;
+        btn.textContent = "কপি হয়েছে";
+        setTimeout(() => (btn.textContent = old), 1200);
+      });
     }
 
-    inspectFiles();
+    loadAll();
   </script>
 </body>
 </html>
