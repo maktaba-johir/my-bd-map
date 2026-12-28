@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my-bd-map</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+      color: #1f2937;
+    }
+    h1 { margin-bottom: 8px; }
+    .muted { color: #6b7280; margin-top: 0; }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+      background: #f9fafb;
+    }
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    code { font-family: ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <h1>my-bd-map</h1>
+  <p class="muted">বাংলাদেশের JSON ও GeoJSON ডেটাসেটের সাধারণ ওভারভিউ পেজ।</p>
+
+  <div class="card">
+    <strong>ফাইল স্ট্যাটাস:</strong>
+    <ul id="status-list">
+      <li><code>data/</code> ফোল্ডার প্রস্তুত</li>
+      <li>লোকাল সার্ভার দিয়ে খুললে নিচে ডেটার সারসংক্ষেপ দেখা যাবে</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>প্রিভিউ / লগ:</strong>
+    <pre id="output">লোড হচ্ছে...</pre>
+  </div>
+
+  <script>
+    const filesToCheck = [
+      "data/dhaka-city.json",
+      "data/upazilas.geojson"
+    ];
+
+    async function inspectFiles() {
+      const output = document.getElementById("output");
+      const results = [];
+
+      for (const path of filesToCheck) {
+        try {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+
+          if (Array.isArray(data)) {
+            results.push(`${path}: Array (${data.length} items)`);
+          } else if (data.type === "FeatureCollection" && Array.isArray(data.features)) {
+            results.push(`${path}: FeatureCollection (${data.features.length} features)`);
+          } else {
+            results.push(`${path}: JSON loaded`);
+          }
+        } catch (err) {
+          results.push(`${path}: লোড করা যায়নি (${err.message})`);
+        }
+      }
+
+      output.textContent = results.join("\n");
+    }
+
+    inspectFiles();
+  </script>
+</body>
+</html>
