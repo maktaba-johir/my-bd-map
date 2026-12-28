@@ -3,484 +3,612 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>my-bd-map — Rahbar Atlas Tool</title>
+  <title>আমার বাংলাদেশ — ভ্রমণ ম্যাপ (my-bd-map)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07111b;
-      --panel: #0f1c2e;
-      --card: #162840;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-2: #38bdf8;
-      --warn: #f59e0b;
-      --border: rgba(255,255,255,0.12);
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --card-bg: #f5efe6;
+      --primary: #0f766e;
+      --primary-dark: #065f46;
+      --accent-soft: #d1fae5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      height: 100vh;
-      overflow: hidden;
-    }
-    body.embed {
-      grid-template-columns: 310px 1fr;
-    }
-    aside {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      padding: 14px;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
     .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
-    h1 { font-size: 18px; margin: 0; }
-    .sub { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
-    .pill {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(16,185,129,0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16,185,129,0.35);
-      white-space: nowrap;
-    }
-    .tabs {
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
     }
-    .tab-btn {
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: rgba(16,185,129,0.2);
-      color: #ecfdf5;
-      border-color: var(--accent);
-    }
-    .search, select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-    .row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    button.btn {
-      flex: 1;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 12px;
-    }
-    button.btn:hover { border-color: var(--accent-2); }
-    .layers { display: flex; flex-direction: column; gap: 6px; }
-    .layer-item {
+    .brand h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    .actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      cursor: pointer;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .layer-left { display: flex; align-items: center; gap: 8px; }
-    .list-box {
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #f3f4f6; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* Main Layout */
+    main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      padding: 18px;
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Left Sidebar */
+    aside {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      height: calc(100vh - 102px);
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 230px;
-      overflow-y: auto;
+      gap: 14px;
+      position: sticky;
+      top: 84px;
     }
-    .item-btn {
-      text-align: left;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-    .item-btn:hover { background: rgba(16,185,129,0.16); }
-    .item-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 10px;
-      padding: 10px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      min-height: 96px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
     }
-    .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 8px; margin-top: 6px; }
-    .k { color: var(--muted); word-break: break-word; }
-    .v { word-break: break-word; }
-    .status { font-size: 11.5px; color: var(--muted); }
-    #map { width: 100%; height: 100vh; background: #091522; }
-    .hidden { display: none !important; }
-    @media (max-width: 860px) {
-      body, body.embed {
-        grid-template-columns: 1fr;
-        grid-template-rows: 52vh 48vh;
-      }
-      aside { border-right: 0; border-bottom: 1px solid var(--border); }
-      #map { height: 48vh; }
+    .search-box:focus { border-color: var(--primary); background: #fff; }
+
+    .bulk-links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .link-btn.danger { color: #b91c1c; }
+
+    .division-group { margin-bottom: 12px; }
+    .division-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      color: #374151;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* Right Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+    .controls-bar {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .name-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--primary); }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Exportable Map Card */
+    #exportCard {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 26px 26px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e6dccd;
+      position: relative;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 0;
+    }
+    .card-title {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 2px 0 0;
+      color: #111827;
+      line-height: 1.2;
+    }
+    .traveler-name {
+      margin: 4px 0 0;
+      font-size: 15px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      min-height: 22px;
+    }
+    .counter-box {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      text-align: right;
+    }
+    .counter-box span {
+      font-size: 20px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    #map {
+      width: 100%;
+      height: 540px;
+      background: transparent !important;
+      border-radius: 12px;
+    }
+    .district-label {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #064e3b;
+      text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+      pointer-events: none;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #6b7280;
+      border-top: 1px solid #dfd3c3;
+      padding-top: 10px;
+    }
+
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+      aside { height: auto; max-height: 360px; position: static; }
+      #map { height: 420px; }
+    }
+
+    @media print {
+      header, aside, .controls-bar { display: none !important; }
+      main { display: block; padding: 0; }
+      #exportCard { box-shadow: none; border: none; max-width: 100%; }
     }
   </style>
 </head>
 <body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">ম</div>
+    <div>
+      <h1>আমার বাংলাদেশ — ভ্রমণ ম্যাপ</h1>
+      <p>ভ্রমণ করা জেলা নির্বাচন করে PNG, JPG বা PDF ডাউনলোড করুন</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="downloadImage('png')">PNG ডাউনলোড</button>
+    <button class="btn" onclick="downloadImage('jpeg')">JPG ডাউনলোড</button>
+    <button class="btn btn-primary" onclick="downloadPDF()">PDF ডাউনলোড</button>
+    <button class="btn" onclick="window.print()">প্রিন্ট</button>
+  </div>
+</header>
+
+<main>
+  <!-- Left District Selector -->
   <aside>
-    <div class="brand">
-      <div>
-        <h1>my-bd-map</h1>
-        <p class="sub">রাহবার Atlas &amp; Geo Explorer</p>
-      </div>
-      <span class="pill" id="rahbarBadge">Standalone</span>
+    <input type="text" id="searchInput" class="search-box" placeholder="জেলা খুঁজুন..." />
+    <div class="bulk-links">
+      <button class="link-btn" id="selectAllBtn">সব বাছাই করুন</button>
+      <button class="link-btn danger" id="clearAllBtn">সব মুছুন</button>
     </div>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="mapTab">ম্যাপ ও লেয়ার</button>
-      <button type="button" class="tab-btn" data-tab="dataTab">ডাটা ও পোস্টকোড</button>
-    </div>
-
-    <input id="searchInput" class="search" type="text" placeholder="এলাকা, বাজার, সড়ক, জেলা বা পোস্টকোড..." />
-
-    <div id="mapTab">
-      <div class="row" style="margin-bottom:8px;">
-        <select id="basemapSelect" style="flex:1.4;">
-          <option value="osm">OpenStreetMap</option>
-          <option value="cartoLight">Carto Light</option>
-          <option value="cartoDark">Carto Dark</option>
-          <option value="none">Geo-Only (No Tiles)</option>
-        </select>
-        <button type="button" class="btn" id="fitBdBtn">Fit BD</button>
-      </div>
-
-      <div class="layers">
-        <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="toggleBoundary" checked /> সীমানা (Bangladesh)</span>
-          <span id="countBoundary" class="sub">-</span>
-        </label>
-        <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="toggleRoutes" checked /> প্রধান সড়ক (Routes)</span>
-          <span id="countRoutes" class="sub">-</span>
-        </label>
-        <label class="layer-item">
-          <span class="layer-left"><input type="checkbox" id="toggleBazars" checked /> বাজারসমূহ (Bazars)</span>
-          <span id="countBazars" class="sub">-</span>
-        </label>
-      </div>
-
-      <div class="row" style="margin-top:8px;">
-        <button type="button" class="btn" id="copyLinkBtn">লিংক কপি</button>
-        <button type="button" class="btn" id="exportGeoBtn">GeoJSON ডাউনলোড</button>
-      </div>
-    </div>
-
-    <div id="dataTab" class="hidden">
-      <select id="datasetSelect" style="margin-bottom:8px;">
-        <option value="divisions">বিভাগ (bd-divisions.json)</option>
-        <option value="districts">জেলা (bd-districts.json)</option>
-        <option value="upazilas">উপজেলা (bd-upazilas.json)</option>
-        <option value="postcodes">পোস্টকোড (bd-postcodes.json)</option>
-        <option value="dhaka">ঢাকা সিটি (dhaka-city.json)</option>
-      </select>
-      <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn" id="exportCsvBtn">CSV ডাউনলোড</button>
-        <button type="button" class="btn" id="sendRahbarBtn">রাহবারে পাঠান</button>
-      </div>
-    </div>
-
-    <div id="resultsList" class="list-box"></div>
-
-    <div id="infoBox" class="info-box">
-      ম্যাপের যেকোনো সীমানা, সড়ক, বাজার অথবা ডাটা রেকর্ডে ক্লিক করলে বিস্তারিত দেখা যাবে।
-    </div>
-
-    <div id="status" class="status">ডেটা লোড হচ্ছে...</div>
+    <div id="divisionList">ডেটা লোড হচ্ছে...</div>
   </aside>
 
-  <div id="map"></div>
+  <!-- Right Map Poster Workspace -->
+  <section class="workspace">
+    <div class="controls-bar">
+      <input type="text" id="travelerInput" class="name-input" placeholder="আপনার নাম লিখুন (ম্যাপে দেখাবে)" />
+      <label class="checkbox-label">
+        <input type="checkbox" id="toggleLabels" checked /> জেলার নাম দেখান
+      </label>
+    </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const isEmbed = params.get("embed") === "1";
-    if (isEmbed) {
-      document.body.classList.add("embed");
-      document.getElementById("rahbarBadge").textContent = "Rahbar Tool";
-    }
+    <div id="exportCard">
+      <div class="card-header">
+        <div>
+          <p class="card-subtitle">বাংলাদেশ ভ্রমণ ম্যাপ</p>
+          <h2 class="card-title">আমার বাংলাদেশ</h2>
+          <p class="traveler-name" id="displayTravelerName"></p>
+        </div>
+        <div class="counter-box">
+          <span id="visitedCount" style="color: var(--primary); font-size: 36px;">০</span><span>/৬৪</span>
+        </div>
+      </div>
 
-    const map = L.map("map", { preferCanvas: true }).setView([23.685, 90.3563], 7);
-    const bdBounds = [[20.55, 88.0], [26.65, 92.7]];
+      <div id="map"></div>
 
-    const tileLayers = {
-      osm: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OSM" }),
-      cartoLight: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, attribution: "&copy; CARTO" }),
-      cartoDark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, attribution: "&copy; CARTO" })
-    };
-    let currentTile = tileLayers.osm.addTo(map);
+      <div class="card-footer">
+        <span id="footerStatus">ম্যাপের যেকোনো জেলায় ক্লিক করে সিলেক্ট করুন</span>
+        <span>my-bd-map • রাহবার</span>
+      </div>
+    </div>
+  </section>
+</main>
 
-    const layers = {
-      boundary: L.layerGroup().addTo(map),
-      routes: L.layerGroup().addTo(map),
-      bazars: L.layerGroup().addTo(map)
-    };
+<!-- Libraries -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-    const geoStore = { boundary: null, routes: null, bazars: null };
-    const jsonStore = { divisions: [], districts: [], upazilas: [], postcodes: [], dhaka: [] };
-    const mapSearchItems = [];
-    let selectedRecord = null;
-    let highlightMarker = null;
+<script>
+  const toBnNumber = (num) => String(num).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 
-    const resultsList = document.getElementById("resultsList");
-    const infoBox = document.getElementById("infoBox");
-    const statusEl = document.getElementById("status");
-    const searchInput = document.getElementById("searchInput");
+  const map = L.map("map", {
+    zoomControl: false,
+    attributionControl: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+    dragging: false,
+    boxZoom: false
+  }).setView([23.75, 90.35], 7);
 
-    function flattenRecords(raw, sourceName) {
-      if (!raw) return [];
-      if (Array.isArray(raw)) return raw;
-      if (Array.isArray(raw[sourceName])) return raw[sourceName];
-      for (const v of Object.values(raw)) {
-        if (Array.isArray(v)) return v;
-      }
-      return [];
-    }
+  let divisions = [];
+  let districts = [];
+  let geoLayer = null;
+  let labelLayer = L.layerGroup().addTo(map);
+  const visitedIds = new Set(JSON.parse(localStorage.getItem("bd_visited_districts") || "[]"));
 
-    function renderInfo(title, obj) {
-      selectedRecord = { title, data: obj };
-      const entries = Object.entries(obj || {})
-        .filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== "")
-        .slice(0, 18);
+  const savedName = localStorage.getItem("bd_traveler_name") || "";
+  const travelerInput = document.getElementById("travelerInput");
+  const displayTravelerName = document.getElementById("displayTravelerName");
+  const toggleLabels = document.getElementById("toggleLabels");
 
-      const kvHtml = entries
-        .map(([k, v]) => `<div class="k">${k}</div><div class="v">${typeof v === "object" ? JSON.stringify(v) : v}</div>`)
-        .join("");
+  travelerInput.value = savedName;
+  updateTravelerName();
 
-      infoBox.innerHTML = `<div style="font-weight:700;color:#6ee7b7">${title}</div><div class="kv">${kvHtml || "তথ্য নেই"}</div>`;
+  function updateTravelerName() {
+    const val = travelerInput.value.trim();
+    displayTravelerName.textContent = val ? `ভ্রমণকারী: ${val}` : "";
+    localStorage.setItem("bd_traveler_name", val);
+  }
+  travelerInput.addEventListener("input", updateTravelerName);
 
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "RAHBAR_MAP_SELECT", payload: selectedRecord }, "*");
-      }
-    }
+  function saveState() {
+    localStorage.setItem("bd_visited_districts", JSON.stringify([...visitedIds]));
+  }
 
-    function focusLatLng(lat, lng, title, props, zoom = 12) {
-      if (typeof lat === "number" && typeof lng === "number" && !Number.isNaN(lat) && !Number.isNaN(lng)) {
-        map.setView([lat, lng], zoom);
-        if (highlightMarker) map.removeLayer(highlightMarker);
-        highlightMarker = L.circleMarker([lat, lng], {
-          radius: 8, color: "#fff", weight: 2, fillColor: "#10b981", fillOpacity: 0.95
-        }).addTo(map).bindPopup(`<strong>${title}</strong>`).openPopup();
-      }
-      renderInfo(title, props);
-    }
+  function normalizeText(str) {
+    return String(str || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
+  }
 
-    async function loadGeo(url, key, countId, styleFn, isPoint, prefix) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const geo = await res.json();
-        geoStore[key] = geo;
+  function findDistrictFromProps(props) {
+    const candidates = [
+      props.district_id, props.ADM2_EN, props.NAME_2, props.district, props.name, props.bn_name
+    ].filter(Boolean).map(normalizeText);
 
-        const layer = L.geoJSON(geo, {
-          style: isPoint ? undefined : styleFn,
-          pointToLayer: isPoint ? (f, latlng) => L.circleMarker(latlng, styleFn(f)) : undefined,
-          onEachFeature: (feature, lyr) => {
-            const p = feature.properties || {};
-            const name = p.name || p.bn_name || p.Name || p.title || prefix;
-            lyr.on("click", () => renderInfo(name, p));
-            const center = lyr.getLatLng ? lyr.getLatLng() : (lyr.getBounds ? lyr.getBounds().getCenter() : null);
-            if (center) {
-              mapSearchItems.push({
-                name: String(name),
-                sub: p.district || p.upazila || p.division || prefix,
-                lat: center.lat,
-                lng: center.lng,
-                props: p
-              });
-            }
-          }
-        }).addTo(layers[key]);
+    return districts.find(d =>
+      candidates.includes(normalizeText(d.id)) ||
+      candidates.includes(normalizeText(d.name)) ||
+      candidates.includes(normalizeText(d.bn_name))
+    );
+  }
 
-        const count = (geo.features || []).length;
-        document.getElementById(countId).textContent = count;
-        return count;
-      } catch {
-        document.getElementById(countId).textContent = "err";
-        return 0;
-      }
-    }
+  function updateMapStyles() {
+    if (!geoLayer) return;
+    labelLayer.clearLayers();
 
-    async function loadJson(url, key) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const raw = await res.json();
-        jsonStore[key] = flattenRecords(raw, key);
-      } catch {}
-    }
+    geoLayer.eachLayer(layer => {
+      const dist = layer.feature._matchedDistrict;
+      const isSelected = dist && visitedIds.has(String(dist.id));
 
-    function renderSearchResults() {
-      const q = searchInput.value.trim().toLowerCase();
-      const activeTab = document.querySelector(".tab-btn.active").dataset.tab;
-      resultsList.innerHTML = "";
-
-      if (activeTab === "mapTab") {
-        const items = q
-          ? mapSearchItems.filter(i => `${i.name} ${i.sub || ""}`.toLowerCase().includes(q)).slice(0, 25)
-          : mapSearchItems.slice(0, 12);
-
-        items.forEach(item => {
-          const btn = document.createElement("button");
-          btn.className = "item-btn";
-          btn.innerHTML = `<div><strong>${item.name}</strong></div><div class="item-meta">${item.sub || ""}</div>`;
-          btn.onclick = () => focusLatLng(item.lat, item.lng, item.name, item.props, 12);
-          resultsList.appendChild(btn);
-        });
-      } else {
-        const dsKey = document.getElementById("datasetSelect").value;
-        const rows = jsonStore[dsKey] || [];
-        const filtered = (q
-          ? rows.filter(r => JSON.stringify(r).toLowerCase().includes(q))
-          : rows
-        ).slice(0, 30);
-
-        filtered.forEach(r => {
-          const title = r.name || r.bn_name || r.postOffice || r.area || r.upazila || r.district || "Record";
-          const sub = [r.district, r.division, r.postCode, r.city_corporation].filter(Boolean).join(" • ");
-          const btn = document.createElement("button");
-          btn.className = "item-btn";
-          btn.innerHTML = `<div><strong>${title}</strong></div><div class="item-meta">${sub}</div>`;
-          btn.onclick = () => {
-            const lat = Number(r.lat || r.latitude);
-            const lng = Number(r.lng || r.lon || r.longitude);
-            focusLatLng(lat, lng, title, r, 11);
-          };
-          resultsList.appendChild(btn);
-        });
-      }
-    }
-
-    function downloadFile(content, filename, type) {
-      const blob = new Blob([content], { type });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.getElementById("mapTab").classList.toggle("hidden", tab !== "mapTab");
-        document.getElementById("dataTab").classList.toggle("hidden", tab !== "dataTab");
-        renderSearchResults();
+      layer.setStyle({
+        fillColor: isSelected ? "#0f766e" : "#ddd2c2",
+        color: "#ffffff",
+        weight: 1.2,
+        fillOpacity: isSelected ? 0.95 : 0.85
       });
-    });
 
-    document.getElementById("basemapSelect").addEventListener("change", (e) => {
-      if (currentTile) map.removeLayer(currentTile);
-      currentTile = tileLayers[e.target.value] || null;
-      if (currentTile) currentTile.addTo(map);
-    });
-
-    document.getElementById("fitBdBtn").addEventListener("click", () => map.fitBounds(bdBounds));
-    document.getElementById("toggleBoundary").addEventListener("change", e => e.target.checked ? map.addLayer(layers.boundary) : map.removeLayer(layers.boundary));
-    document.getElementById("toggleRoutes").addEventListener("change", e => e.target.checked ? map.addLayer(layers.routes) : map.removeLayer(layers.routes));
-    document.getElementById("toggleBazars").addEventListener("change", e => e.target.checked ? map.addLayer(layers.bazars) : map.removeLayer(layers.bazars));
-    document.getElementById("datasetSelect").addEventListener("change", renderSearchResults);
-    searchInput.addEventListener("input", renderSearchResults);
-
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const c = map.getCenter();
-      const url = `${location.origin}${location.pathname}?lat=${c.lat.toFixed(4)}&lng=${c.lng.toFixed(4)}&z=${map.getZoom()}`;
-      await navigator.clipboard.writeText(url);
-      statusEl.textContent = "ভিউ লিংক কপি হয়েছে।";
-    });
-
-    document.getElementById("exportGeoBtn").addEventListener("click", () => {
-      const data = geoStore.boundary || { type: "FeatureCollection", features: [] };
-      downloadFile(JSON.stringify(data), "bangladesh-boundary.geojson", "application/geo+json");
-    });
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const dsKey = document.getElementById("datasetSelect").value;
-      const rows = jsonStore[dsKey] || [];
-      if (!rows.length) return;
-      const headers = [...new Set(rows.flatMap(r => Object.keys(r)))];
-      const csv = [
-        headers.join(","),
-        ...rows.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
-      ].join("\n");
-      downloadFile(csv, `bd-${dsKey}.csv`, "text/csv;charset=utf-8;");
-    });
-
-    document.getElementById("sendRahbarBtn").addEventListener("click", () => {
-      if (!selectedRecord) return;
-      const text = `${selectedRecord.title}\n${JSON.stringify(selectedRecord.data, null, 2)}`;
-      navigator.clipboard.writeText(text);
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "RAHBAR_MAP_EXPORT", payload: selectedRecord }, "*");
+      if (isSelected && toggleLabels.checked && dist) {
+        const center = layer.getBounds().getCenter();
+        L.marker(center, {
+          interactive: false,
+          icon: L.divIcon({
+            className: "district-label",
+            html: dist.bn_name || dist.name,
+            iconSize: [70, 18],
+            iconAnchor: [35, 9]
+          })
+        }).addTo(labelLayer);
       }
-      statusEl.textContent = "নির্বাচিত তথ্য কপি ও রাহবারে পাঠানো হয়েছে।";
     });
 
-    async function init() {
-      const [b, r, z] = await Promise.all([
-        loadGeo("data/bangladesh.geojson", "boundary", "countBoundary", () => ({ color: "#10b981", weight: 2, fillOpacity: 0.07 }), false, "সীমানা"),
-        loadGeo("data/bd-major-routes.geojson", "routes", "countRoutes", () => ({ color: "#38bdf8", weight: 1.8, opacity: 0.8 }), false, "সড়ক"),
-        loadGeo("data/bd-bazars.geojson", "bazars", "countBazars", () => ({ radius: 3.5, color: "#f59e0b", fillColor: "#fbbf24", fillOpacity: 0.9, weight: 1 }), true, "বাজার"),
-        loadJson("data/bd-divisions.json", "divisions"),
-        loadJson("data/bd-districts.json", "districts"),
-        loadJson("data/bd-upazilas.json", "upazilas"),
-        loadJson("data/bd-postcodes.json", "postcodes"),
-        loadJson("data/dhaka-city.json", "dhaka")
+    document.getElementById("visitedCount").textContent = toBnNumber(visitedIds.size);
+    renderSidebar();
+  }
+
+  function toggleDistrict(id) {
+    const key = String(id);
+    if (visitedIds.has(key)) visitedIds.delete(key);
+    else visitedIds.add(key);
+    saveState();
+    updateMapStyles();
+  }
+
+  function renderSidebar() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("divisionList");
+    container.innerHTML = "";
+
+    divisions.forEach(div => {
+      const divDistricts = districts.filter(d => String(d.division_id) === String(div.id));
+      const filtered = q
+        ? divDistricts.filter(d =>
+            (d.bn_name || "").toLowerCase().includes(q) ||
+            (d.name || "").toLowerCase().includes(q)
+          )
+        : divDistricts;
+
+      if (!filtered.length) return;
+
+      const selectedInDiv = divDistricts.filter(d => visitedIds.has(String(d.id))).length;
+      const group = document.createElement("div");
+      group.className = "division-group";
+
+      group.innerHTML = `
+        <div class="division-header">
+          <span>${div.bn_name || div.name} বিভাগ (${toBnNumber(selectedInDiv)}/${toBnNumber(divDistricts.length)})</span>
+          <button type="button" class="link-btn" data-div="${div.id}">সব বাছাই</button>
+        </div>
+      `;
+
+      const chipWrap = document.createElement("div");
+      chipWrap.className = "chip-wrap";
+
+      filtered.forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (visitedIds.has(String(d.id)) ? " selected" : "");
+        btn.textContent = d.bn_name || d.name;
+        btn.onclick = () => toggleDistrict(d.id);
+        chipWrap.appendChild(btn);
+      });
+
+      group.appendChild(chipWrap);
+      container.appendChild(group);
+
+      group.querySelector("[data-div]").onclick = () => {
+        divDistricts.forEach(d => visitedIds.add(String(d.id)));
+        saveState();
+        updateMapStyles();
+      };
+    });
+  }
+
+  document.getElementById("searchInput").addEventListener("input", renderSidebar);
+  toggleLabels.addEventListener("change", updateMapStyles);
+
+  document.getElementById("selectAllBtn").onclick = () => {
+    districts.forEach(d => visitedIds.add(String(d.id)));
+    saveState();
+    updateMapStyles();
+  };
+
+  document.getElementById("clearAllBtn").onclick = () => {
+    visitedIds.clear();
+    saveState();
+    updateMapStyles();
+  };
+
+  async function downloadImage(format) {
+    const card = document.getElementById("exportCard");
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#f5efe6"
+    });
+    const link = document.createElement("a");
+    const nameSlug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
+    link.download = `${nameSlug}-travel-map.${format === "jpeg" ? "jpg" : "png"}`;
+    link.href = canvas.toDataURL(`image/${format}`, 0.95);
+    link.click();
+  }
+
+  async function downloadPDF() {
+    const card = document.getElementById("exportCard");
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#f5efe6"
+    });
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4"
+    });
+    const pdfWidth = pdf.internal.pageSize.getWidth() - 16;
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    pdf.addImage(imgData, "PNG", 8, 8, pdfWidth, pdfHeight);
+    const nameSlug = (travelerInput.value.trim() || "my-bangladesh").replace(/\s+/g, "-");
+    pdf.save(`${nameSlug}-travel-map.pdf`);
+  }
+
+  function unwrapJson(raw, key) {
+    if (Array.isArray(raw)) return raw;
+    if (raw && Array.isArray(raw[key])) return raw[key];
+    for (const v of Object.values(raw || {})) {
+      if (Array.isArray(v)) return v;
+    }
+    return [];
+  }
+
+  async function init() {
+    try {
+      const [divRes, distRes, geoRes] = await Promise.all([
+        fetch("data/bd-divisions.json"),
+        fetch("data/bd-districts.json"),
+        fetch("data/bangladesh.geojson")
       ]);
 
-      const lat = Number(params.get("lat")), lng = Number(params.get("lng")), zParam = Number(params.get("z"));
-      if (!Number.isNaN(lat) && !Number.isNaN(lng)) map.setView([lat, lng], !Number.isNaN(zParam) ? zParam : 11);
+      divisions = unwrapJson(await divRes.json(), "divisions");
+      districts = unwrapJson(await distRes.json(), "districts");
+      const geoData = await geoRes.json();
 
-      statusEl.textContent = `রেডি: সীমানা ${b}, সড়ক ${r}, বাজার ${z}`;
-      renderSearchResults();
+      geoLayer = L.geoJSON(geoData, {
+        onEachFeature: (feature, layer) => {
+          const matched = findDistrictFromProps(feature.properties || {});
+          feature._matchedDistrict = matched;
+          if (matched) {
+            layer.on("click", () => toggleDistrict(matched.id));
+            layer.bindTooltip(matched.bn_name || matched.name, { sticky: true });
+          }
+        }
+      }).addTo(map);
+
+      map.fitBounds(geoLayer.getBounds(), { padding: [12, 12] });
+      updateMapStyles();
+    } catch (err) {
+      document.getElementById("divisionList").textContent = "ডেটা লোড করতে সমস্যা হয়েছে। data/ ফোল্ডারের ফাইলনাম চেক করুন।";
+      console.error(err);
     }
+  }
 
-    init();
-  </script>
+  init();
+</script>
 </body>
 </html>
