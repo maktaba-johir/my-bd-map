@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>GeoJSON Atlas Studio Pro v9.4 — রাহবার (my-bd-map)</title>
+  <title>GeoJSON Atlas Studio Pro v9.6 — রাহবার (my-bd-map)</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Bengali', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #eef2f6; color: #0f172a; }
@@ -103,6 +103,8 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; flex-wrap: wrap; }
     input[type="color"] { width: 34px; height: 24px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; padding: 0; }
     input[type="range"] { flex: 1; min-width: 70px; cursor: pointer; }
+
+    .mini-btn { padding: 3px 7px; font-size: 11px; border-radius: 5px; }
 
     .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; max-height: 150px; overflow-y: auto; padding-right: 2px; }
@@ -219,7 +221,7 @@
 <header>
   <div class="brand">
     <button class="menu-toggle" onclick="toggleSidebar()">☰ লেয়ার</button>
-    <h1>🗺️ Atlas Studio Pro v9.4</h1>
+    <h1>🗺️ Atlas Studio Pro v9.6</h1>
     <button class="dark" style="padding:4px 8px;font-size:11px;" onclick="toggleToolbar()">⋮ এক্সপোর্ট</button>
   </div>
   <div class="toolbar" id="topToolbar">
@@ -246,17 +248,16 @@
         <details class="layer-box" id="box-0" open>
           <summary><span>১. Repo data/ ফাইল ও GeoJSON</span><span class="chev">▾</span></summary>
           <div class="layer-body">
-            <select id="repoDataSelect" onchange="loadRepoDataFile(this.value)">
-              <option value="">-- my-bd-map/data ফাইল বাছুন --</option>
-              <option value="data/bd-divisions.json">bd-divisions.json</option>
-              <option value="data/bd-districts.json">bd-districts.json</option>
-              <option value="data/bd-upazilas.json">bd-upazilas.json</option>
-              <option value="data/bangladesh.geojson">bangladesh.geojson</option>
-              <option value="data/bd-major-routes.geojson">bd-major-routes.geojson</option>
-              <option value="data/dhaka-city.json">dhaka-city.json</option>
-              <option value="data/bd-postcodes.json">bd-postcodes.json (তথ্য/JSON)</option>
-              <option value="data/bd-bazars.json">bd-bazars.json (তথ্য/JSON)</option>
-            </select>
+            <div class="row" style="flex-wrap:nowrap;">
+              <select id="repoDataSelect" onchange="loadRepoDataFile(this.value)" style="flex:1;">
+                <option value="">-- ফাইল তালিকা লোড হচ্ছে... --</option>
+              </select>
+              <button type="button" class="dark mini-btn" onclick="refreshRepoFileList(true)" title="GitHub data/ ফোল্ডার রিফ্রেশ করুন" style="height:30px;padding:0 8px;">🔄</button>
+            </div>
+            <label class="file-label" style="width:100%;justify-content:center;background:#0f766e;">
+              📁 লোকাল data/ ফোল্ডার বাছুন (অটো লিস্ট)
+              <input type="file" id="localFolderInput" webkitdirectory directory multiple accept=".json,.geojson">
+            </label>
             <textarea id="jsonInput" placeholder="অথবা GeoJSON/JSON কোড পেস্ট করুন..."></textarea>
             <div id="statusMsg" class="status"></div>
           </div>
@@ -372,6 +373,13 @@
             </div>
             <button onclick="spawnLiveBox('shape')" style="justify-content:center;">📦 ম্যাপে শেপ বক্স যুক্ত করুন</button>
             <div class="row"><span>সব অঞ্চলের নাম:</span><input type="checkbox" id="toggleLabels" checked onchange="toggleAllLabels()"></div>
+            <div class="row">
+              <span>সব লেবেল সাইজ:</span>
+              <button type="button" class="dark mini-btn" onclick="stepAllLabelSize(-2)" title="আরও ছোট করুন">➖</button>
+              <input type="range" id="labelSizeRange" min="2" max="24" step="1" value="14" oninput="applyAllLabelSize(this.value)">
+              <button type="button" class="dark mini-btn" onclick="stepAllLabelSize(2)" title="বড় করুন">➕</button>
+              <strong id="labelSizeVal">14px</strong>
+            </div>
           </div>
         </details>
 
@@ -400,7 +408,7 @@
   </div>
 
   <div class="map-container" id="mapContainer">
-    <div class="map-info" id="mapInfo">অটো কালারফুল মোড সক্রিয় • GeoJSON ফাইল বা Repo data/ লোড করুন</div>
+    <div class="map-info" id="mapInfo">অটো কালারফুল মোড সক্রিয় • লোকাল data/ ফোল্ডার বা Repo data/ লোড করুন</div>
     <div class="toast" id="toastMsg"></div>
     <div id="liveBoxesLayer" style="position:absolute;inset:0;pointer-events:none;z-index:12;"></div>
 
@@ -419,7 +427,7 @@
       <g id="detachedLayer"></g>
       <g id="labelsLayer"></g>
       <g id="overlaysLayer"></g>
-      <rect id="marqueeRect" x="0" y="0" width="0" height="0" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3" display="none" pointer-events="none"></rect>
+      <rect id="marqueeRect" x="0" y="0" width="0" height="0" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3" display="none" pointer-events:none"></rect>
       <g id="handlesLayer"></g>
     </svg>
 
@@ -454,6 +462,22 @@
 </div>
 
 <script>
+  const GITHUB_OWNER = 'maktaba-johir';
+  const GITHUB_REPO = 'my-bd-map';
+  const GITHUB_DATA_DIR = 'data';
+  const GITHUB_BRANCH = 'main';
+  const FALLBACK_FILES = [
+    'bd-bazars.geojson',
+    'bd-districts.json',
+    'bd-divisions.json',
+    'bd-major-routes.geojson',
+    'bd-postcodes.json',
+    'bd-upazilas.json',
+    'bgd_admin0.geojson',
+    'bgd_admin2.geojson',
+    'dhaka-city.json'
+  ];
+
   const PALETTE = ['#6ee7b7','#93c5fd','#fcd34d','#fca5a5','#c4b5fd','#fdba74','#67e8f9','#f9a8d4','#a7f3d0','#fde68a'];
   const SVG_ICONS = [
     { id: 'madrasa', name: 'মাদরাসা', path: 'M12 2l2.5 3.2V7h-5V5.2L12 2zm-6 7c0-1.6 2.7-3 6-3s6 1.4 6 3v2H6V9zm-2 3h16v9h-5v-5h-6v5H4v-9z' },
@@ -482,6 +506,7 @@
   let endpointKey = null, activeDetached = null, downRegionPath = null, downRegionProps = null;
   let startSvgPt = { x: 0, y: 0 }, startClientPt = { x: 0, y: 0 }, startScale = 1, tempDrawEl = null, paintPoints = [];
   let historyStack = [], redoStack = [], overlayCounter = 0;
+  let localFilesMap = {};
 
   // ভার্টিক্যাল থাম্ব ড্র্যাগ ও সিঙ্ক
   const vTrack = document.getElementById('vTrack'), vThumb = document.getElementById('vThumb'), sidebar = document.getElementById('sidebar');
@@ -512,12 +537,29 @@
 
   function jumpBox(i) { const el = document.getElementById('box-' + i); if (!el) return; el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(syncVRuler, 180); }
 
+  function applyAllLabelSize(val) {
+    const size = Math.max(2, Math.min(36, Number(val) || 14));
+    document.getElementById('labelSizeRange').value = size;
+    document.getElementById('labelSizeVal').textContent = size + 'px';
+    const strokeW = size <= 6 ? 1.2 : (size <= 10 ? 2 : 3);
+    document.querySelectorAll('#labelsLayer .map-label').forEach((lbl) => {
+      lbl.style.fontSize = size + 'px';
+      lbl.style.strokeWidth = strokeW + 'px';
+    });
+  }
+
+  function stepAllLabelSize(delta) {
+    const cur = Number(document.getElementById('labelSizeRange').value || 14);
+    applyAllLabelSize(cur + delta);
+  }
+
   function resetEverythingToDefault() {
     document.getElementById('bgPicker').value = '#ffffff'; applyBgColor();
     document.getElementById('frameStyleSelect').value = 'none'; document.getElementById('frameColorPicker').value = '#0f766e'; applyFrameStyle();
     document.getElementById('toggleGridOverlay').checked = false; applyGridOverlay();
     document.getElementById('toggleRahbarCredit').checked = true; toggleRahbarCredit();
     document.getElementById('toggleLabels').checked = true; toggleAllLabels();
+    document.getElementById('labelSizeRange').value = '14'; applyAllLabelSize(14);
     document.getElementById('borderWidth').value = '1.2'; document.getElementById('fillPicker').value = '#6ee7b7'; document.getElementById('borderPicker').value = '#0f766e';
     document.getElementById('drawColorPicker').value = '#dc2626'; document.getElementById('drawWidthPicker').value = '3';
     document.getElementById('sizeRange').value = '1'; document.getElementById('sizeVal').textContent = '1.0x';
@@ -529,21 +571,125 @@
     else { document.getElementById('regionsLayer').innerHTML = ''; document.getElementById('labelsLayer').innerHTML = ''; document.getElementById('propsWrap').innerHTML = '<p style="font-size:11px;color:#64748b;margin:0;">অঞ্চলে ক্লিক করলে তথ্য দেখাবে।</p>'; historyStack = []; redoStack = []; showToast('সব রিসেট হয়েছে'); }
   }
 
-  async function loadRepoDataFile(relPath) {
-    if (!relPath) return;
-    if (location.protocol === 'file:') {
-      showStatus('⚠️ লোকাল file:// মোডে ব্রাউজার data/ ফোল্ডার পড়তে দেয় না। GitHub Pages-এ খুলুন অথবা 📂 GeoJSON দিয়ে ফাইল বাছুন।', true);
+  // 🔥 স্বয়ংক্রিয় GitHub data/ ফোল্ডার স্ক্যানার
+  function populateRepoSelect(items, labelPrefix) {
+    const sel = document.getElementById('repoDataSelect');
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">-- ${labelPrefix} (${items.length}টি ফাইল) --</option>`;
+    items.forEach((item) => {
+      const opt = document.createElement('option');
+      opt.value = item.url;
+      opt.dataset.name = item.name;
+      opt.textContent = item.name;
+      sel.appendChild(opt);
+    });
+    if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  }
+
+  async function refreshRepoFileList(manual = false) {
+    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_DATA_DIR}?ref=${GITHUB_BRANCH}&t=${Date.now()}`;
+    try {
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const files = await res.json();
+      if (!Array.isArray(files)) throw new Error('অপ্রত্যাশিত রেসপন্স');
+      const mapFiles = files
+        .filter(f => f.type === 'file' && /\.(geojson|json)$/i.test(f.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(f => ({
+          name: f.name,
+          url: f.download_url || `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_DATA_DIR}/${encodeURIComponent(f.name)}`
+        }));
+      populateRepoSelect(mapFiles, `${GITHUB_REPO}/${GITHUB_DATA_DIR}`);
+      if (manual) showToast(`✅ ${mapFiles.length}টি ফাইল আপডেট হয়েছে`);
+    } catch (err) {
+      const fallback = FALLBACK_FILES.map(name => ({
+        name,
+        url: location.protocol === 'file:'
+          ? `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_DATA_DIR}/${encodeURIComponent(name)}`
+          : `${GITHUB_DATA_DIR}/${encodeURIComponent(name)}`
+      }));
+      populateRepoSelect(fallback, `${GITHUB_REPO}/${GITHUB_DATA_DIR} (ব্যাকআপ)`);
+      if (manual) showStatus(`⚠️ GitHub API লোড হয়নি (${err.message})। লোকাল data/ ফোল্ডার বাছুন।`, true);
+    }
+  }
+
+  // 📁 লোকাল data/ ফোল্ডার থেকে স্বয়ংক্রিয় ফাইল তালিকা
+  document.getElementById('localFolderInput').addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || [])
+      .filter(f => /\.(geojson|json)$/i.test(f.name))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    if (!files.length) {
+      showStatus('⚠️ এই ফোল্ডারে কোনো .json বা .geojson ফাইল পাওয়া যায়নি।', true);
       return;
     }
+
+    localFilesMap = {};
+    const sel = document.getElementById('repoDataSelect');
+    sel.innerHTML = `<option value="">-- লোকাল ফোল্ডার (${files.length}টি ফাইল) --</option>`;
+
+    files.forEach(file => {
+      const key = 'local::' + file.name;
+      localFilesMap[key] = file;
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.dataset.name = file.name;
+      opt.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      sel.appendChild(opt);
+    });
+
+    showStatus(`✅ লোকাল ফোল্ডার থেকে ${files.length}টি ফাইল লোড হয়েছে।`, false);
+    showToast(`${files.length}টি ফাইল তালিকাভুক্ত হয়েছে`);
+  });
+
+  async function loadRepoDataFile(fileUrl) {
+    if (!fileUrl) return;
+    const sel = document.getElementById('repoDataSelect');
+    const fileName = sel.options[sel.selectedIndex]?.dataset?.name || fileUrl.split('/').pop();
+
+    if (fileUrl.startsWith('local::') && localFilesMap[fileUrl]) {
+      showStatus(`⏳ ${fileName} পড়া হচ্ছে...`, false);
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          document.getElementById('jsonInput').value = '';
+          if (data.type === 'FeatureCollection' || data.type === 'Feature' || data.geometry) {
+            currentGeo = data;
+            renderGeo(data);
+            showStatus(`✅ ${fileName} সফলভাবে লোড হয়েছে।`, false);
+          } else {
+            document.getElementById('propsWrap').innerHTML = `<pre style="font-size:10px;max-height:180px;overflow:auto;">${escapeHtml(JSON.stringify(data, null, 2).slice(0, 2500))}</pre>`;
+            showStatus(`ℹ️ ${fileName} (তথ্য/JSON) দেখানো হয়েছে।`, false);
+          }
+        } catch (err) {
+          showStatus(`❌ ${fileName} পার্স করা যায়নি: ${err.message}`, true);
+        }
+      };
+      reader.readAsText(localFilesMap[fileUrl]);
+      return;
+    }
+
+    showStatus(`⏳ ${fileName} লোড হচ্ছে...`, false);
     try {
-      const res = await fetch(relPath, { cache: 'no-store' });
+      const res = await fetch(fileUrl, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      document.getElementById('jsonInput').value = JSON.stringify(data);
-      if (data.type === 'FeatureCollection' || data.type === 'Feature' || data.geometry) { currentGeo = data; renderGeo(data); showStatus(`✅ ${relPath} লোড হয়েছে।`, false); }
-      else { document.getElementById('propsWrap').innerHTML = `<pre style="font-size:10px;max-height:180px;overflow:auto;">${escapeHtml(JSON.stringify(data, null, 2).slice(0, 2500))}</pre>`; showStatus(`ℹ️ ${relPath} ডেটা দেখানো হয়েছে।`, false); }
-    } catch (err) { showStatus(`⚠️ ${relPath} লোড হয়নি: ${err.message}`, true); }
+      document.getElementById('jsonInput').value = '';
+      if (data.type === 'FeatureCollection' || data.type === 'Feature' || data.geometry) {
+        currentGeo = data;
+        renderGeo(data);
+        showStatus(`✅ ${fileName} সফলভাবে লোড হয়েছে।`, false);
+      } else {
+        document.getElementById('propsWrap').innerHTML = `<pre style="font-size:10px;max-height:180px;overflow:auto;">${escapeHtml(JSON.stringify(data, null, 2).slice(0, 2500))}</pre>`;
+        showStatus(`ℹ️ ${fileName} (তথ্য/JSON) দেখানো হয়েছে।`, false);
+      }
+    } catch (err) {
+      showStatus(`⚠️ ${fileName} লোড হয়নি: ${err.message}`, true);
+    }
   }
+
   function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
   function showToast(msg) { const t = document.getElementById('toastMsg'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2000); }
@@ -646,9 +792,21 @@
     sel.innerHTML = '<option value="">-- ম্যাপে ক্লিক করুন --</option>';
     features.forEach((f, idx) => {
       if (!f.geometry) return;
-      const props = f.properties || {}, name = props.adm2_name || props.adm1_name || props.adm0_name || props.name || `অঞ্চল #${idx + 1}`;
-      let d = '', sx = 0, sy = 0, cnt = 0;
-      const addPoly = (rings) => rings.forEach((ring, rIdx) => { for (let i = 0; i < ring.length; i += step) { const [x, y] = project(ring[i]); d += (i === 0 ? 'M' : 'L') + `${x.toFixed(1)},${y.toFixed(1)}`; if (rIdx === 0) { sx += x; sy += y; cnt++; } } d += 'Z '; });
+      const props = f.properties || {}, name = props.bn_name || props.adm2_name || props.adm1_name || props.adm0_name || props.name || `অঞ্চল #${idx + 1}`;
+      let d = '', bestArea = -1, bestCx = 0, bestCy = 0;
+      const addPoly = (rings) => rings.forEach((ring, rIdx) => {
+        let sx = 0, sy = 0, cnt = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, dRing = '';
+        for (let i = 0; i < ring.length; i += step) {
+          const [x, y] = project(ring[i]);
+          dRing += (i === 0 ? 'M' : 'L') + `${x.toFixed(1)},${y.toFixed(1)}`;
+          if (rIdx === 0) { sx += x; sy += y; cnt++; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+        }
+        d += dRing + 'Z ';
+        if (rIdx === 0 && cnt > 0) {
+          const area = (maxX - minX) * (maxY - minY);
+          if (area > bestArea) { bestArea = area; bestCx = sx / cnt; bestCy = sy / cnt; }
+        }
+      });
       if (f.geometry.type === 'Polygon') addPoly(f.geometry.coordinates); else if (f.geometry.type === 'MultiPolygon') f.geometry.coordinates.forEach(addPoly);
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', d); path.setAttribute('class', 'region-path'); path.setAttribute('fill', PALETTE[idx % PALETTE.length]);
@@ -657,7 +815,13 @@
       path.addEventListener('pointerenter', () => { document.getElementById('mapInfo').textContent = `অঞ্চল: ${name}`; });
       path.addEventListener('pointerdown', () => { if (activeTool !== 'select' && activeTool !== 'pan') return; downRegionPath = path; downRegionProps = props; });
       rFrag.appendChild(path);
-      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text'); lbl.setAttribute('class', 'map-label'); lbl.setAttribute('id', 'label-' + idx); lbl.setAttribute('x', (cnt ? sx / cnt : 0).toFixed(1)); lbl.setAttribute('y', (cnt ? sy / cnt : 0).toFixed(1)); lbl.textContent = name; lFrag.appendChild(lbl);
+      const curSize = Number(document.getElementById('labelSizeRange')?.value || 14);
+      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      lbl.setAttribute('class', 'map-label'); lbl.setAttribute('id', 'label-' + idx);
+      lbl.setAttribute('x', bestCx.toFixed(1)); lbl.setAttribute('y', bestCy.toFixed(1));
+      lbl.style.fontSize = curSize + 'px';
+      lbl.style.strokeWidth = (curSize <= 6 ? 1.2 : (curSize <= 10 ? 2 : 3)) + 'px';
+      lbl.textContent = name; lFrag.appendChild(lbl);
       const opt = document.createElement('option'); opt.value = idx; opt.textContent = name; sel.appendChild(opt);
     });
     const rLayer = document.getElementById('regionsLayer'), lLayer = document.getElementById('labelsLayer');
@@ -740,6 +904,8 @@
     };
     img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(clone))));
   }
+
+  refreshRepoFileList(false);
 </script>
 </body>
 </html>
